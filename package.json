@@ -12,9 +12,10 @@
 		"format:check": "oxfmt --check",
 		"contrast": "node --import tsx pipeline/audit.ts",
 		"golden": "node --import tsx pipeline/golden.ts",
-		"package": "pnpm generate && cd beton && npx --yes @vscode/vsce@4.1.1 package --no-dependencies --baseImagesUrl https://github.com/nlozgachev/beton/raw/HEAD/beton -o ../beton.vsix && cd ../beton-brut && npx --yes @vscode/vsce@4.1.1 package --no-dependencies --baseImagesUrl https://github.com/nlozgachev/beton/raw/HEAD/beton-brut -o ../beton-brut.vsix",
+		"package": "pnpm generate && node --import tsx pipeline/package.ts",
 		"heroes": "node --import tsx pipeline/heroes.ts",
-		"logos": "node --import tsx pipeline/logos.ts"
+		"logos": "node --import tsx pipeline/logos.ts",
+		"publish": "node --import tsx pipeline/publish.ts"
 	},
 	"dependencies": {
 		"shiki": "4.6.0"

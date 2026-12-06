@@ -20,7 +20,7 @@ The screenshots show [the colour kernel](kernel/src/) in VS Code with its Modern
 
 ## Install
 
-Use the Node and pnpm versions pinned in [`.mise.toml`](.mise.toml). From the repository root:
+Use the Node and pnpm versions pinned in [`mise.toml`](mise.toml). From the repository root:
 
 ```sh
 pnpm install --frozen-lockfile

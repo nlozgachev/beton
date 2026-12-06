@@ -2,10 +2,25 @@
 	"name": "beton",
 	"displayName": "Beton",
 	"version": "1.0.0",
-	"description": "Six tonal color themes: one surface hue and one signal each, with a derived syntax ladder.",
+	"description": "Six tinted themes where functions and type names carry the contrast and the rest of the syntax stays quiet.",
 	"categories": [
 		"Themes"
 	],
+	"keywords": [
+		"color theme",
+		"colour theme",
+		"dark theme",
+		"light theme",
+		"oklch",
+		"semantic highlighting",
+		"syntax highlighting",
+		"theme",
+		"tonal"
+	],
+	"homepage": "https://github.com/nlozgachev/beton",
+	"bugs": {
+		"url": "https://github.com/nlozgachev/beton/issues"
+	},
 	"license": "BSD-3-Clause",
 	"author": {
 		"name": "Nikita Lozgachev",
@@ -24,7 +39,8 @@
 		"themes/",
 		"tokens/",
 		"README.md",
-		"LICENSE"
+		"LICENSE",
+		"CHANGELOG.md"
 	],
 	"contributes": {
 		"themes": [

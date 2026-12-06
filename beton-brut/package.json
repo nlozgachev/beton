@@ -2,10 +2,25 @@
 	"name": "beton-brut",
 	"displayName": "Beton Brut",
 	"version": "1.0.0",
-	"description": "Raw-concrete themes: a neutral grey ladder with a single chromatic signal for functions.",
+	"description": "Twelve grey themes with one accent hue for functions and a separate grey for type names.",
 	"categories": [
 		"Themes"
 	],
+	"keywords": [
+		"color theme",
+		"colour theme",
+		"dark theme",
+		"grey",
+		"light theme",
+		"monochrome",
+		"semantic highlighting",
+		"syntax highlighting",
+		"theme"
+	],
+	"homepage": "https://github.com/nlozgachev/beton",
+	"bugs": {
+		"url": "https://github.com/nlozgachev/beton/issues"
+	},
 	"license": "BSD-3-Clause",
 	"author": {
 		"name": "Nikita Lozgachev",
@@ -24,7 +39,8 @@
 		"themes/",
 		"tokens/",
 		"README.md",
-		"LICENSE"
+		"LICENSE",
+		"CHANGELOG.md"
 	],
 	"contributes": {
 		"themes": [

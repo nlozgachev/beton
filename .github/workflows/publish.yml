@@ -1,0 +1,59 @@
+name: Publish
+
+# Publishes both extensions to the Visual Studio Marketplace using Trusted
+# Publishing (OIDC). No token is stored: the Marketplace verifies this workflow
+# against a Trusted Publishing policy configured on the publisher page.
+#
+# One-time setup, at
+#   https://marketplace.visualstudio.com/manage/publishers/nlozgachev
+# add a Trusted Publishing policy for
+#   owner: nlozgachev, repository: beton, workflow: publish.yml
+# See https://code.visualstudio.com/api/working-with-extensions/publishing-extension#secure-automated-publishing-to-visual-studio-marketplace
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      pre_release:
+        description: Publish as a pre-release
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Installs the Node and pnpm versions pinned in mise.toml.
+      - uses: jdx/mise-action@v2
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm check
+
+      - run: pnpm package
+
+      - name: Publish
+        run: |
+          set -- --oidc
+          if [ "${{ inputs.pre_release }}" = "true" ]; then
+            set -- "$@" --pre-release
+          fi
+          node --import tsx pipeline/publish.ts "$@"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: vsix
+          path: "*.vsix"
+          if-no-files-found: warn
