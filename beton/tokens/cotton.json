@@ -1,0 +1,28 @@
+{
+	"name": "Beton Cotton",
+	"polarity": "light",
+	"surface": {
+		"editor": "#FFEFF0",
+		"workbench": "#C2ADAE",
+		"currentLine": "#EFE1E2",
+		"selection": "#FFFAFB"
+	},
+	"text": {
+		"editor": "#57494A",
+		"workbench": "#372A2B"
+	},
+	"syntax": {
+		"function": "#C00084",
+		"type": "#000000",
+		"literal": "#7A5558",
+		"keyword": "#877677",
+		"punctuation": "#877677",
+		"comment": "#9F9192"
+	},
+	"interface": {
+		"cursor": "#C00084",
+		"focus": "#B4007B",
+		"badgeBackground": "#53242B",
+		"badgeForeground": "#FFEFF0"
+	}
+}

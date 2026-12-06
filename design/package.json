@@ -1,0 +1,7 @@
+{
+	"name": "@beton/design",
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts"
+	}
+}

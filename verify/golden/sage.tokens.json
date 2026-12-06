@@ -1,0 +1,939 @@
+{
+	"theme": "sage",
+	"tokens": [
+		{
+			"lang": "typescript",
+			"line": "1",
+			"spans": [
+				{
+					"text": "// Rate limit middleware",
+					"color": "#8D9084"
+				}
+			]
+		},
+		{
+			"lang": "typescript",
+			"line": "2",
+			"spans": [
+				{
+					"text": "const",
+					"color": "#747666"
+				},
+				{
+					"text": " WINDOW_MS ",
+					"color": "#4C4F40"
+				},
+				{
+					"text": "=",
+					"color": "#747666"
+				},
+				{
+					"text": "60_000",
+					"color": "#585D35"
+				},
+				{
+					"text": ";",
+					"color": "#747666"
+				}
+			]
+		},
+		{
+			"lang": "typescript",
+			"line": "3",
+			"spans": []
+		},
+		{
+			"lang": "typescript",
+			"line": "4",
+			"spans": [
+				{
+					"text": "export",
+					"color": "#747666"
+				},
+				{
+					"text": "class",
+					"color": "#747666"
+				},
+				{
+					"text": "RateLimiter",
+					"color": "#000000"
+				},
+				{
+					"text": "{",
+					"color": "#747666"
+				}
+			]
+		},
+		{
+			"lang": "typescript",
+			"line": "5",
+			"spans": [
+				{
+					"text": "private",
+					"color": "#747666"
+				},
+				{
+					"text": " hits ",
+					"color": "#4C4F40"
+				},
+				{
+					"text": "=",
+					"color": "#747666"
+				},
+				{
+					"text": "new",
+					"color": "#747666"
+				},
+				{
+					"text": "Map",
+					"color": "#6E26FF"
+				},
+				{
+					"text": "<",
+					"color": "#747666"
+				},
+				{
+					"text": "string",
+					"color": "#000000"
+				},
+				{
+					"text": ",",
+					"color": "#747666"
+				},
+				{
+					"text": "number",
+					"color": "#000000"
+				},
+				{
+					"text": ">();",
+					"color": "#747666"
+				}
+			]
+		},
+		{
+			"lang": "typescript",
+			"line": "6",
+			"spans": []
+		},
+		{
+			"lang": "typescript",
+			"line": "7",
+			"spans": [
+				{
+					"text": "allow",
+					"color": "#6E26FF"
+				},
+				{
+					"text": "(",
+					"color": "#747666"
+				},
+				{
+					"text": "key",
+					"color": "#4C4F40"
+				},
+				{
+					"text": ":",
+					"color": "#747666"
+				},
+				{
+					"text": "string",
+					"color": "#000000"
+				},
+				{
+					"text": ",",
+					"color": "#747666"
+				},
+				{
+					"text": " limit ",
+					"color": "#4C4F40"
+				},
+				{
+					"text": "=",
+					"color": "#747666"
+				},
+				{
+					"text": "100",
+					"color": "#585D35"
+				},
+				{
+					"text": "):",
+					"color": "#747666"
+				},
+				{
+					"text": "boolean",
+					"color": "#000000"
+				},
+				{
+					"text": "{",
+					"color": "#747666"
+				}
+			]
+		},
+		{
+			"lang": "typescript",
+			"line": "8",
+			"spans": [
+				{
+					"text": "const",
+					"color": "#747666"
+				},
+				{
+					"text": " now ",
+					"color": "#4C4F40"
+				},
+				{
+					"text": "=",
+					"color": "#747666"
+				},
+				{
+					"text": " Date",
+					"color": "#4C4F40"
+				},
+				{
+					"text": ".",
+					"color": "#747666"
+				},
+				{
+					"text": "now",
+					"color": "#6E26FF"
+				},
+				{
+					"text": "();",
+					"color": "#747666"
+				}
+			]
+		},
+		{
+			"lang": "typescript",
+			"line": "9",
+			"spans": [
+				{
+					"text": "const",
+					"color": "#747666"
+				},
+				{
+					"text": " count ",
+					"color": "#4C4F40"
+				},
+				{
+					"text": "=",
+					"color": "#747666"
+				},
+				{
+					"text": " this",
+					"color": "#4C4F40"
+				},
+				{
+					"text": ".",
+					"color": "#747666"
+				},
+				{
+					"text": "hits",
+					"color": "#4C4F40"
+				},
+				{
+					"text": ".",
+					"color": "#747666"
+				},
+				{
+					"text": "get",
+					"color": "#6E26FF"
+				},
+				{
+					"text": "(",
+					"color": "#747666"
+				},
+				{
+					"text": "key",
+					"color": "#4C4F40"
+				},
+				{
+					"text": ")",
+					"color": "#747666"
+				},
+				{
+					"text": "??",
+					"color": "#747666"
+				},
+				{
+					"text": "0",
+					"color": "#585D35"
+				},
+				{
+					"text": ";",
+					"color": "#747666"
+				}
+			]
+		},
+		{
+			"lang": "typescript",
+			"line": "10",
+			"spans": [
+				{
+					"text": "if",
+					"color": "#747666"
+				},
+				{
+					"text": "(",
+					"color": "#747666"
+				},
+				{
+					"text": "count ",
+					"color": "#4C4F40"
+				},
+				{
+					"text": ">=",
+					"color": "#747666"
+				},
+				{
+					"text": " limit",
+					"color": "#4C4F40"
+				},
+				{
+					"text": ")",
+					"color": "#747666"
+				},
+				{
+					"text": "return",
+					"color": "#747666"
+				},
+				{
+					"text": "false",
+					"color": "#585D35"
+				},
+				{
+					"text": ";",
+					"color": "#747666"
+				}
+			]
+		},
+		{
+			"lang": "typescript",
+			"line": "11",
+			"spans": [
+				{
+					"text": "    this",
+					"color": "#4C4F40"
+				},
+				{
+					"text": ".",
+					"color": "#747666"
+				},
+				{
+					"text": "hits",
+					"color": "#4C4F40"
+				},
+				{
+					"text": ".",
+					"color": "#747666"
+				},
+				{
+					"text": "set",
+					"color": "#6E26FF"
+				},
+				{
+					"text": "(",
+					"color": "#747666"
+				},
+				{
+					"text": "key",
+					"color": "#4C4F40"
+				},
+				{
+					"text": ",",
+					"color": "#747666"
+				},
+				{
+					"text": " count ",
+					"color": "#4C4F40"
+				},
+				{
+					"text": "+",
+					"color": "#747666"
+				},
+				{
+					"text": "1",
+					"color": "#585D35"
+				},
+				{
+					"text": ");",
+					"color": "#747666"
+				}
+			]
+		},
+		{
+			"lang": "typescript",
+			"line": "12",
+			"spans": [
+				{
+					"text": "return",
+					"color": "#747666"
+				},
+				{
+					"text": "true",
+					"color": "#585D35"
+				},
+				{
+					"text": ";",
+					"color": "#747666"
+				}
+			]
+		},
+		{
+			"lang": "typescript",
+			"line": "13",
+			"spans": [
+				{
+					"text": "}",
+					"color": "#747666"
+				}
+			]
+		},
+		{
+			"lang": "typescript",
+			"line": "14",
+			"spans": [
+				{
+					"text": "}",
+					"color": "#747666"
+				}
+			]
+		},
+		{
+			"lang": "python",
+			"line": "1",
+			"spans": [
+				{
+					"text": "# Parse concrete batch records",
+					"color": "#8D9084"
+				}
+			]
+		},
+		{
+			"lang": "python",
+			"line": "2",
+			"spans": [
+				{
+					"text": "import",
+					"color": "#747666"
+				},
+				{
+					"text": " json",
+					"color": "#4C4F40"
+				}
+			]
+		},
+		{
+			"lang": "python",
+			"line": "3",
+			"spans": [
+				{
+					"text": "from",
+					"color": "#747666"
+				},
+				{
+					"text": " dataclasses ",
+					"color": "#4C4F40"
+				},
+				{
+					"text": "import",
+					"color": "#747666"
+				},
+				{
+					"text": " dataclass",
+					"color": "#4C4F40"
+				}
+			]
+		},
+		{
+			"lang": "python",
+			"line": "4",
+			"spans": []
+		},
+		{
+			"lang": "python",
+			"line": "5",
+			"spans": [
+				{
+					"text": "@",
+					"color": "#747666"
+				},
+				{
+					"text": "dataclass",
+					"color": "#6E26FF"
+				}
+			]
+		},
+		{
+			"lang": "python",
+			"line": "6",
+			"spans": [
+				{
+					"text": "class",
+					"color": "#747666"
+				},
+				{
+					"text": "Batch",
+					"color": "#000000"
+				},
+				{
+					"text": ":",
+					"color": "#747666"
+				}
+			]
+		},
+		{
+			"lang": "python",
+			"line": "7",
+			"spans": [
+				{
+					"text": "    grade",
+					"color": "#4C4F40"
+				},
+				{
+					"text": ":",
+					"color": "#747666"
+				},
+				{
+					"text": "str",
+					"color": "#000000"
+				}
+			]
+		},
+		{
+			"lang": "python",
+			"line": "8",
+			"spans": [
+				{
+					"text": "    slump",
+					"color": "#4C4F40"
+				},
+				{
+					"text": ":",
+					"color": "#747666"
+				},
+				{
+					"text": "float",
+					"color": "#000000"
+				},
+				{
+					"text": "# mm",
+					"color": "#8D9084"
+				}
+			]
+		},
+		{
+			"lang": "python",
+			"line": "9",
+			"spans": []
+		},
+		{
+			"lang": "python",
+			"line": "10",
+			"spans": [
+				{
+					"text": "def",
+					"color": "#747666"
+				},
+				{
+					"text": "as_dict",
+					"color": "#6E26FF"
+				},
+				{
+					"text": "(",
+					"color": "#747666"
+				},
+				{
+					"text": "self",
+					"color": "#4C4F40"
+				},
+				{
+					"text": "):",
+					"color": "#747666"
+				}
+			]
+		},
+		{
+			"lang": "python",
+			"line": "11",
+			"spans": [
+				{
+					"text": "return",
+					"color": "#747666"
+				},
+				{
+					"text": "{",
+					"color": "#747666"
+				},
+				{
+					"text": "\"grade\"",
+					"color": "#585D35"
+				},
+				{
+					"text": ":",
+					"color": "#747666"
+				},
+				{
+					"text": " self",
+					"color": "#4C4F40"
+				},
+				{
+					"text": ".",
+					"color": "#747666"
+				},
+				{
+					"text": "grade",
+					"color": "#4C4F40"
+				},
+				{
+					"text": ",",
+					"color": "#747666"
+				},
+				{
+					"text": "\"slump\"",
+					"color": "#585D35"
+				},
+				{
+					"text": ":",
+					"color": "#747666"
+				},
+				{
+					"text": " self",
+					"color": "#4C4F40"
+				},
+				{
+					"text": ".",
+					"color": "#747666"
+				},
+				{
+					"text": "slump",
+					"color": "#4C4F40"
+				},
+				{
+					"text": "}",
+					"color": "#747666"
+				}
+			]
+		},
+		{
+			"lang": "python",
+			"line": "12",
+			"spans": []
+		},
+		{
+			"lang": "python",
+			"line": "13",
+			"spans": [
+				{
+					"text": "if",
+					"color": "#747666"
+				},
+				{
+					"text": " __name__ ",
+					"color": "#4C4F40"
+				},
+				{
+					"text": "==",
+					"color": "#747666"
+				},
+				{
+					"text": "\"__main__\"",
+					"color": "#585D35"
+				},
+				{
+					"text": ":",
+					"color": "#747666"
+				}
+			]
+		},
+		{
+			"lang": "python",
+			"line": "14",
+			"spans": [
+				{
+					"text": "    batches ",
+					"color": "#4C4F40"
+				},
+				{
+					"text": "=",
+					"color": "#747666"
+				},
+				{
+					"text": "[",
+					"color": "#747666"
+				},
+				{
+					"text": "Batch",
+					"color": "#4C4F40"
+				},
+				{
+					"text": "(",
+					"color": "#747666"
+				},
+				{
+					"text": "\"C30/37\"",
+					"color": "#585D35"
+				},
+				{
+					"text": ",",
+					"color": "#747666"
+				},
+				{
+					"text": "180.5",
+					"color": "#585D35"
+				},
+				{
+					"text": "),",
+					"color": "#747666"
+				},
+				{
+					"text": " Batch",
+					"color": "#4C4F40"
+				},
+				{
+					"text": "(",
+					"color": "#747666"
+				},
+				{
+					"text": "\"C45/55\"",
+					"color": "#585D35"
+				},
+				{
+					"text": ",",
+					"color": "#747666"
+				},
+				{
+					"text": "160.0",
+					"color": "#585D35"
+				},
+				{
+					"text": ")]",
+					"color": "#747666"
+				}
+			]
+		},
+		{
+			"lang": "python",
+			"line": "15",
+			"spans": [
+				{
+					"text": "print",
+					"color": "#6E26FF"
+				},
+				{
+					"text": "(",
+					"color": "#747666"
+				},
+				{
+					"text": "json",
+					"color": "#4C4F40"
+				},
+				{
+					"text": ".",
+					"color": "#747666"
+				},
+				{
+					"text": "dumps",
+					"color": "#4C4F40"
+				},
+				{
+					"text": "([",
+					"color": "#747666"
+				},
+				{
+					"text": "b",
+					"color": "#4C4F40"
+				},
+				{
+					"text": ".",
+					"color": "#747666"
+				},
+				{
+					"text": "as_dict",
+					"color": "#4C4F40"
+				},
+				{
+					"text": "()",
+					"color": "#747666"
+				},
+				{
+					"text": "for",
+					"color": "#747666"
+				},
+				{
+					"text": " b ",
+					"color": "#4C4F40"
+				},
+				{
+					"text": "in",
+					"color": "#747666"
+				},
+				{
+					"text": " batches",
+					"color": "#4C4F40"
+				},
+				{
+					"text": "]))",
+					"color": "#747666"
+				}
+			]
+		},
+		{
+			"lang": "go",
+			"line": "1",
+			"spans": [
+				{
+					"text": "package",
+					"color": "#747666"
+				},
+				{
+					"text": "mix",
+					"color": "#000000"
+				}
+			]
+		},
+		{
+			"lang": "go",
+			"line": "2",
+			"spans": []
+		},
+		{
+			"lang": "go",
+			"line": "3",
+			"spans": [
+				{
+					"text": "// Proportion computes the cement ratio.",
+					"color": "#8D9084"
+				}
+			]
+		},
+		{
+			"lang": "go",
+			"line": "4",
+			"spans": [
+				{
+					"text": "func",
+					"color": "#747666"
+				},
+				{
+					"text": "Proportion",
+					"color": "#6E26FF"
+				},
+				{
+					"text": "(",
+					"color": "#747666"
+				},
+				{
+					"text": "water",
+					"color": "#4C4F40"
+				},
+				{
+					"text": ",",
+					"color": "#747666"
+				},
+				{
+					"text": " cement ",
+					"color": "#4C4F40"
+				},
+				{
+					"text": "float64",
+					"color": "#000000"
+				},
+				{
+					"text": ")",
+					"color": "#747666"
+				},
+				{
+					"text": "float64",
+					"color": "#000000"
+				},
+				{
+					"text": "{",
+					"color": "#747666"
+				}
+			]
+		},
+		{
+			"lang": "go",
+			"line": "5",
+			"spans": [
+				{
+					"text": "if",
+					"color": "#747666"
+				},
+				{
+					"text": " cement ",
+					"color": "#4C4F40"
+				},
+				{
+					"text": "==",
+					"color": "#747666"
+				},
+				{
+					"text": "0",
+					"color": "#585D35"
+				},
+				{
+					"text": "{",
+					"color": "#747666"
+				}
+			]
+		},
+		{
+			"lang": "go",
+			"line": "6",
+			"spans": [
+				{
+					"text": "return",
+					"color": "#747666"
+				},
+				{
+					"text": "0",
+					"color": "#585D35"
+				}
+			]
+		},
+		{
+			"lang": "go",
+			"line": "7",
+			"spans": [
+				{
+					"text": "}",
+					"color": "#747666"
+				}
+			]
+		},
+		{
+			"lang": "go",
+			"line": "8",
+			"spans": [
+				{
+					"text": "return",
+					"color": "#747666"
+				},
+				{
+					"text": " water ",
+					"color": "#4C4F40"
+				},
+				{
+					"text": "/",
+					"color": "#747666"
+				},
+				{
+					"text": " cement",
+					"color": "#4C4F40"
+				}
+			]
+		},
+		{
+			"lang": "go",
+			"line": "9",
+			"spans": [
+				{
+					"text": "}",
+					"color": "#747666"
+				}
+			]
+		}
+	]
+}

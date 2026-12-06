@@ -1,0 +1,28 @@
+{
+	"name": "Beton Brut Gardenia",
+	"polarity": "dark",
+	"surface": {
+		"editor": "#0A0A0A",
+		"workbench": "#101010",
+		"currentLine": "#181818",
+		"selection": "#202020"
+	},
+	"text": {
+		"editor": "#878787",
+		"workbench": "#6D6D6D"
+	},
+	"syntax": {
+		"function": "#FFFFFF",
+		"type": "#DDDDDD",
+		"literal": "#919191",
+		"keyword": "#B6B6B6",
+		"punctuation": "#B6B6B6",
+		"comment": "#3E3E3E"
+	},
+	"interface": {
+		"cursor": "#FFFFFF",
+		"focus": "#FFFFFF",
+		"badgeBackground": "#DDDDDD",
+		"badgeForeground": "#0A0A0A"
+	}
+}

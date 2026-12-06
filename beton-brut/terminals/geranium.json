@@ -1,0 +1,26 @@
+{
+	"name": "Beton Brut Geranium",
+	"type": "dark",
+	"colors": {
+		"background": "#0A0A0A",
+		"foreground": "#878787",
+		"cursor": "#D94B3F",
+		"selectionBackground": "#202020",
+		"black": "#494949",
+		"red": "#DE807E",
+		"green": "#68A970",
+		"yellow": "#B69652",
+		"blue": "#3AA3DF",
+		"magenta": "#BB88C9",
+		"cyan": "#00ADA5",
+		"white": "#878787",
+		"brightBlack": "#5E5E5E",
+		"brightRed": "#DE807E",
+		"brightGreen": "#68A970",
+		"brightYellow": "#B69652",
+		"brightBlue": "#3AA3DF",
+		"brightMagenta": "#BB88C9",
+		"brightCyan": "#00ADA5",
+		"brightWhite": "#878787"
+	}
+}

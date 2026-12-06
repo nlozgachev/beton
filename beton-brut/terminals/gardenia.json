@@ -1,0 +1,26 @@
+{
+	"name": "Beton Brut Gardenia",
+	"type": "dark",
+	"colors": {
+		"background": "#0A0A0A",
+		"foreground": "#878787",
+		"cursor": "#FFFFFF",
+		"selectionBackground": "#202020",
+		"black": "#3E3E3E",
+		"red": "#9A9A9A",
+		"green": "#BABABA",
+		"yellow": "#DCDCDC",
+		"blue": "#AAAAAA",
+		"magenta": "#CBCBCB",
+		"cyan": "#EDEDED",
+		"white": "#878787",
+		"brightBlack": "#5E5E5E",
+		"brightRed": "#9A9A9A",
+		"brightGreen": "#BABABA",
+		"brightYellow": "#DCDCDC",
+		"brightBlue": "#AAAAAA",
+		"brightMagenta": "#CBCBCB",
+		"brightCyan": "#EDEDED",
+		"brightWhite": "#878787"
+	}
+}

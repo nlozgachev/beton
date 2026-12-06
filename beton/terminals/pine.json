@@ -1,0 +1,26 @@
+{
+	"name": "Beton Pine",
+	"type": "dark",
+	"colors": {
+		"background": "#08140E",
+		"foreground": "#A5ADA9",
+		"cursor": "#FFC46B",
+		"selectionBackground": "#182A21",
+		"black": "#36433C",
+		"red": "#E38482",
+		"green": "#6CAD74",
+		"yellow": "#BB9A56",
+		"blue": "#40A7E3",
+		"magenta": "#C08CCD",
+		"cyan": "#00B1AA",
+		"white": "#A5ADA9",
+		"brightBlack": "#5B635F",
+		"brightRed": "#E38482",
+		"brightGreen": "#6CAD74",
+		"brightYellow": "#BB9A56",
+		"brightBlue": "#40A7E3",
+		"brightMagenta": "#C08CCD",
+		"brightCyan": "#00B1AA",
+		"brightWhite": "#A5ADA9"
+	}
+}

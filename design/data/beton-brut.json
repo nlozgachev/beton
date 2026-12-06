@@ -1,0 +1,234 @@
+{
+	"packageDir": "beton-brut",
+	"displayName": "Beton Brut",
+	"families": [
+		{
+			"id": "mono-dark",
+			"mode": "mono",
+			"themes": [
+				{
+					"id": "gardenia",
+					"label": "Beton Brut Gardenia",
+					"polarity": "dark",
+					"anchors": {
+						"bg": "#0A0A0A",
+						"chrome": "#101010",
+						"line": "#101010",
+						"sel": "#202020",
+						"base": "#6D6D6D",
+						"fn": "#FFFFFF",
+						"type": "#DDDDDD",
+						"literal": "#919191",
+						"kw": "#B6B6B6",
+						"punct": "#B6B6B6",
+						"comment": "#3E3E3E"
+					}
+				},
+				{
+					"id": "sunflower",
+					"label": "Beton Brut Sunflower",
+					"polarity": "dark",
+					"anchors": {
+						"bg": "#0A0A0A",
+						"chrome": "#101010",
+						"line": "#101010",
+						"sel": "#202020",
+						"base": "#6F6F6F",
+						"fn": "#E8A33C",
+						"type": "#C4C4C4",
+						"literal": "#6F6F6F",
+						"kw": "#989898",
+						"punct": "#989898",
+						"comment": "#494949"
+					}
+				},
+				{
+					"id": "geranium",
+					"label": "Beton Brut Geranium",
+					"polarity": "dark",
+					"anchors": {
+						"bg": "#0A0A0A",
+						"chrome": "#101010",
+						"line": "#101010",
+						"sel": "#202020",
+						"base": "#6F6F6F",
+						"fn": "#D94B3F",
+						"type": "#C4C4C4",
+						"literal": "#6F6F6F",
+						"kw": "#989898",
+						"punct": "#989898",
+						"comment": "#494949"
+					}
+				},
+				{
+					"id": "moss",
+					"label": "Beton Brut Moss",
+					"polarity": "dark",
+					"anchors": {
+						"bg": "#0A0A0A",
+						"chrome": "#101010",
+						"line": "#101010",
+						"sel": "#202020",
+						"base": "#6F6F6F",
+						"fn": "#99CD63",
+						"type": "#C4C4C4",
+						"literal": "#6F6F6F",
+						"kw": "#989898",
+						"punct": "#989898",
+						"comment": "#494949"
+					}
+				},
+				{
+					"id": "lavender",
+					"label": "Beton Brut Lavender",
+					"polarity": "dark",
+					"anchors": {
+						"bg": "#0A0A0A",
+						"chrome": "#101010",
+						"line": "#101010",
+						"sel": "#202020",
+						"base": "#6F6F6F",
+						"fn": "#8B6BF0",
+						"type": "#C4C4C4",
+						"literal": "#6F6F6F",
+						"kw": "#989898",
+						"punct": "#989898",
+						"comment": "#494949"
+					}
+				},
+				{
+					"id": "hibiscus",
+					"label": "Beton Brut Hibiscus",
+					"polarity": "dark",
+					"anchors": {
+						"bg": "#0A0A0A",
+						"chrome": "#101010",
+						"line": "#101010",
+						"sel": "#202020",
+						"base": "#6F6F6F",
+						"fn": "#E729B7",
+						"type": "#C4C4C4",
+						"literal": "#6F6F6F",
+						"kw": "#989898",
+						"punct": "#989898",
+						"comment": "#494949"
+					}
+				}
+			]
+		},
+		{
+			"id": "mono-light",
+			"mode": "mono",
+			"themes": [
+				{
+					"id": "jasmin",
+					"label": "Beton Brut Jasmin",
+					"polarity": "light",
+					"anchors": {
+						"bg": "#EAEAEA",
+						"chrome": "#E4E4E4",
+						"line": "#E4E4E4",
+						"sel": "#FBFBFB",
+						"base": "#767676",
+						"fn": "#000000",
+						"type": "#242424",
+						"literal": "#555555",
+						"kw": "#3A3A3A",
+						"punct": "#3A3A3A",
+						"comment": "#AEAEAE"
+					}
+				},
+				{
+					"id": "marigold",
+					"label": "Beton Brut Marigold",
+					"polarity": "light",
+					"anchors": {
+						"bg": "#EAEAEA",
+						"chrome": "#C8C8C8",
+						"line": "#E4E4E4",
+						"sel": "#F7F7F7",
+						"base": "#7C7C7C",
+						"fn": "#EE560B",
+						"type": "#0E0E0E",
+						"literal": "#7C7C7C",
+						"kw": "#424242",
+						"punct": "#424242",
+						"comment": "#BBBBBB"
+					}
+				},
+				{
+					"id": "poppy",
+					"label": "Beton Brut Poppy",
+					"polarity": "light",
+					"anchors": {
+						"bg": "#EAEAEA",
+						"chrome": "#C8C8C8",
+						"line": "#E4E4E4",
+						"sel": "#F7F7F7",
+						"base": "#7C7C7C",
+						"fn": "#E11E0B",
+						"type": "#0E0E0E",
+						"literal": "#7C7C7C",
+						"kw": "#424242",
+						"punct": "#424242",
+						"comment": "#BBBBBB"
+					}
+				},
+				{
+					"id": "lichen",
+					"label": "Beton Brut Lichen",
+					"polarity": "light",
+					"anchors": {
+						"bg": "#EAEAEA",
+						"chrome": "#C8C8C8",
+						"line": "#E4E4E4",
+						"sel": "#F7F7F7",
+						"base": "#7C7C7C",
+						"fn": "#07AB4E",
+						"type": "#0E0E0E",
+						"literal": "#7C7C7C",
+						"kw": "#424242",
+						"punct": "#424242",
+						"comment": "#BBBBBB"
+					}
+				},
+				{
+					"id": "buddleia",
+					"label": "Beton Brut Buddleia",
+					"polarity": "light",
+					"anchors": {
+						"bg": "#EAEAEA",
+						"chrome": "#C8C8C8",
+						"line": "#E4E4E4",
+						"sel": "#F7F7F7",
+						"base": "#7C7C7C",
+						"fn": "#B536E3",
+						"type": "#0E0E0E",
+						"literal": "#7C7C7C",
+						"kw": "#424242",
+						"punct": "#424242",
+						"comment": "#BBBBBB"
+					}
+				},
+				{
+					"id": "tulip",
+					"label": "Beton Brut Tulip",
+					"polarity": "light",
+					"anchors": {
+						"bg": "#EAEAEA",
+						"chrome": "#C8C8C8",
+						"line": "#E4E4E4",
+						"sel": "#F7F7F7",
+						"base": "#7C7C7C",
+						"fn": "#F218D0",
+						"type": "#0E0E0E",
+						"literal": "#7C7C7C",
+						"kw": "#424242",
+						"punct": "#424242",
+						"comment": "#BBBBBB"
+					}
+				}
+			]
+		}
+	]
+}

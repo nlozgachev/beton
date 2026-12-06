@@ -1,0 +1,28 @@
+{
+	"name": "Beton Brut Moss",
+	"polarity": "dark",
+	"surface": {
+		"editor": "#0A0A0A",
+		"workbench": "#101010",
+		"currentLine": "#181818",
+		"selection": "#202020"
+	},
+	"text": {
+		"editor": "#878787",
+		"workbench": "#6F6F6F"
+	},
+	"syntax": {
+		"function": "#99CD63",
+		"type": "#C4C4C4",
+		"literal": "#6F6F6F",
+		"keyword": "#989898",
+		"punctuation": "#989898",
+		"comment": "#494949"
+	},
+	"interface": {
+		"cursor": "#99CD63",
+		"focus": "#99CD63",
+		"badgeBackground": "#C4C4C4",
+		"badgeForeground": "#0A0A0A"
+	}
+}

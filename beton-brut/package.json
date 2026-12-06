@@ -1,0 +1,101 @@
+{
+	"name": "beton-brut",
+	"displayName": "Beton Brut",
+	"version": "1.0.0",
+	"description": "Raw-concrete themes: a neutral grey ladder with a single chromatic signal for functions.",
+	"categories": [
+		"Themes"
+	],
+	"license": "BSD-3-Clause",
+	"author": {
+		"name": "Nikita Lozgachev",
+		"url": "https://github.com/nlozgachev"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/nlozgachev/beton.git",
+		"directory": "beton-brut"
+	},
+	"publisher": "nlozgachev",
+	"files": [
+		"icon.png",
+		"icon.svg",
+		"hero.png",
+		"themes/",
+		"tokens/",
+		"README.md",
+		"LICENSE"
+	],
+	"contributes": {
+		"themes": [
+			{
+				"label": "Beton Brut Buddleia",
+				"uiTheme": "vs",
+				"path": "./themes/buddleia.json"
+			},
+			{
+				"label": "Beton Brut Gardenia",
+				"uiTheme": "vs-dark",
+				"path": "./themes/gardenia.json"
+			},
+			{
+				"label": "Beton Brut Geranium",
+				"uiTheme": "vs-dark",
+				"path": "./themes/geranium.json"
+			},
+			{
+				"label": "Beton Brut Hibiscus",
+				"uiTheme": "vs-dark",
+				"path": "./themes/hibiscus.json"
+			},
+			{
+				"label": "Beton Brut Jasmin",
+				"uiTheme": "vs",
+				"path": "./themes/jasmin.json"
+			},
+			{
+				"label": "Beton Brut Lavender",
+				"uiTheme": "vs-dark",
+				"path": "./themes/lavender.json"
+			},
+			{
+				"label": "Beton Brut Lichen",
+				"uiTheme": "vs",
+				"path": "./themes/lichen.json"
+			},
+			{
+				"label": "Beton Brut Marigold",
+				"uiTheme": "vs",
+				"path": "./themes/marigold.json"
+			},
+			{
+				"label": "Beton Brut Moss",
+				"uiTheme": "vs-dark",
+				"path": "./themes/moss.json"
+			},
+			{
+				"label": "Beton Brut Poppy",
+				"uiTheme": "vs",
+				"path": "./themes/poppy.json"
+			},
+			{
+				"label": "Beton Brut Sunflower",
+				"uiTheme": "vs-dark",
+				"path": "./themes/sunflower.json"
+			},
+			{
+				"label": "Beton Brut Tulip",
+				"uiTheme": "vs",
+				"path": "./themes/tulip.json"
+			}
+		]
+	},
+	"icon": "icon.png",
+	"galleryBanner": {
+		"color": "#0A0A0A",
+		"theme": "dark"
+	},
+	"engines": {
+		"vscode": "^1.80.0"
+	}
+}

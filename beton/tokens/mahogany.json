@@ -1,0 +1,28 @@
+{
+	"name": "Beton Mahogany",
+	"polarity": "dark",
+	"surface": {
+		"editor": "#150A08",
+		"workbench": "#1A0F0C",
+		"currentLine": "#1E1210",
+		"selection": "#2E1D19"
+	},
+	"text": {
+		"editor": "#B1A9A7",
+		"workbench": "#B1A9A7"
+	},
+	"syntax": {
+		"function": "#DC4242",
+		"type": "#FFFFFF",
+		"literal": "#F0C1B8",
+		"keyword": "#7F6964",
+		"punctuation": "#7F6964",
+		"comment": "#4A3C39"
+	},
+	"interface": {
+		"cursor": "#DC4242",
+		"focus": "#DC4242",
+		"badgeBackground": "#B6918A",
+		"badgeForeground": "#150A08"
+	}
+}

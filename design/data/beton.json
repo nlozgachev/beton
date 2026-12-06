@@ -1,0 +1,66 @@
+{
+	"packageDir": "beton",
+	"displayName": "Beton",
+	"families": [
+		{
+			"id": "green",
+			"mode": "hue",
+			"themes": [
+				{
+					"id": "pine",
+					"label": "Beton Pine",
+					"polarity": "dark",
+					"anchors": { "bg": "#08140E", "fn": "#FFC46B", "type": "#FFFFFF" },
+					"knobs": { "baseLightness": 74 }
+				},
+				{
+					"id": "sage",
+					"label": "Beton Sage",
+					"polarity": "light",
+					"anchors": { "bg": "#E7EDC7", "fn": "#6E26FF", "type": "#000000" },
+					"knobs": { "editorTextLightness": 42 }
+				}
+			]
+		},
+		{
+			"id": "rose",
+			"mode": "hue",
+			"themes": [
+				{
+					"id": "mahogany",
+					"label": "Beton Mahogany",
+					"polarity": "dark",
+					"anchors": { "bg": "#150A08", "fn": "#DC4242", "type": "#FFFFFF" },
+					"knobs": { "baseLightness": 74 }
+				},
+				{
+					"id": "cotton",
+					"label": "Beton Cotton",
+					"polarity": "light",
+					"anchors": { "bg": "#FFEFF0", "fn": "#C00084", "type": "#000000" },
+					"knobs": { "editorTextLightness": 42 }
+				}
+			]
+		},
+		{
+			"id": "earth",
+			"mode": "hue",
+			"themes": [
+				{
+					"id": "walnut",
+					"label": "Beton Walnut",
+					"polarity": "dark",
+					"anchors": { "bg": "#180E07", "fn": "#79A037", "type": "#FFFFFF" },
+					"knobs": { "literalHuePull": 0.1, "baseLightness": 65 }
+				},
+				{
+					"id": "linen",
+					"label": "Beton Linen",
+					"polarity": "light",
+					"anchors": { "bg": "#F5DFCB", "fn": "#3C8BF0", "type": "#000000" },
+					"knobs": { "typeHuePull": 0.08, "literalHuePull": 0.45, "editorTextLightness": 42 }
+				}
+			]
+		}
+	]
+}

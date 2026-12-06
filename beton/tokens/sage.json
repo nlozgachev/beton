@@ -1,0 +1,28 @@
+{
+	"name": "Beton Sage",
+	"polarity": "light",
+	"surface": {
+		"editor": "#E7EDC7",
+		"workbench": "#A9AF87",
+		"currentLine": "#D9DEBC",
+		"selection": "#F8FBE8"
+	},
+	"text": {
+		"editor": "#4C4F40",
+		"workbench": "#2D2F21"
+	},
+	"syntax": {
+		"function": "#6E26FF",
+		"type": "#000000",
+		"literal": "#585D35",
+		"keyword": "#747666",
+		"punctuation": "#747666",
+		"comment": "#8D9084"
+	},
+	"interface": {
+		"cursor": "#6E26FF",
+		"focus": "#641BF6",
+		"badgeBackground": "#353900",
+		"badgeForeground": "#E7EDC7"
+	}
+}

@@ -1,0 +1,28 @@
+{
+	"name": "Beton Pine",
+	"polarity": "dark",
+	"surface": {
+		"editor": "#08140E",
+		"workbench": "#0D1913",
+		"currentLine": "#101C16",
+		"selection": "#182A21"
+	},
+	"text": {
+		"editor": "#A5ADA9",
+		"workbench": "#A5ADA9"
+	},
+	"syntax": {
+		"function": "#FFC46B",
+		"type": "#FFFFFF",
+		"literal": "#AEDAC2",
+		"keyword": "#5E7569",
+		"punctuation": "#5E7569",
+		"comment": "#36433C"
+	},
+	"interface": {
+		"cursor": "#FFC46B",
+		"focus": "#FFC46B",
+		"badgeBackground": "#80A592",
+		"badgeForeground": "#08140E"
+	}
+}

@@ -1,0 +1,28 @@
+{
+	"name": "Beton Brut Poppy",
+	"polarity": "light",
+	"surface": {
+		"editor": "#EAEAEA",
+		"workbench": "#C8C8C8",
+		"currentLine": "#DCDCDC",
+		"selection": "#D4D4D4"
+	},
+	"text": {
+		"editor": "#5C5C5C",
+		"workbench": "#7C7C7C"
+	},
+	"syntax": {
+		"function": "#E11E0B",
+		"type": "#0E0E0E",
+		"literal": "#7C7C7C",
+		"keyword": "#424242",
+		"punctuation": "#424242",
+		"comment": "#BBBBBB"
+	},
+	"interface": {
+		"cursor": "#E11E0B",
+		"focus": "#DA1305",
+		"badgeBackground": "#0E0E0E",
+		"badgeForeground": "#EAEAEA"
+	}
+}

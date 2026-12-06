@@ -1,0 +1,7 @@
+{
+	"name": "@beton/target-vsc",
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts"
+	}
+}

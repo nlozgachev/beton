@@ -1,0 +1,7 @@
+{
+	"name": "@beton/kernel",
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts"
+	}
+}

@@ -1,0 +1,26 @@
+{
+	"name": "Beton Mahogany",
+	"type": "dark",
+	"colors": {
+		"background": "#150A08",
+		"foreground": "#B1A9A7",
+		"cursor": "#DC4242",
+		"selectionBackground": "#2E1D19",
+		"black": "#4A3C39",
+		"red": "#E18280",
+		"green": "#6BAB72",
+		"yellow": "#B99854",
+		"blue": "#3EA5E1",
+		"magenta": "#BE8ACB",
+		"cyan": "#00AFA8",
+		"white": "#B1A9A7",
+		"brightBlack": "#645D5B",
+		"brightRed": "#E18280",
+		"brightGreen": "#6BAB72",
+		"brightYellow": "#B99854",
+		"brightBlue": "#3EA5E1",
+		"brightMagenta": "#BE8ACB",
+		"brightCyan": "#00AFA8",
+		"brightWhite": "#B1A9A7"
+	}
+}

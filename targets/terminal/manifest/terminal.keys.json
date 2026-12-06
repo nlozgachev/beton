@@ -1,0 +1,29 @@
+{
+	"_readme": "Per-key manifest for the generic terminal target (ANSI-16 + background/foreground/cursor/selection). Roles are the same IR tokens the vscode target uses; this file is the terminal binding. Terminal emulators (iTerm2, kitty, alacritty, Warp) wrap these 19 values in their own formats.",
+	"floors": {
+		"text": 4.5,
+		"quiet": 3.0
+	},
+	"keys": {
+		"background": { "value": "bg" },
+		"foreground": { "fg": "base_fg", "bg": "background", "floor": "text" },
+		"cursor": { "value": "fn", "standalone": true },
+		"selectionBackground": { "value": "sel", "standalone": true },
+		"black": { "value": "comment" },
+		"red": { "fg": "ansi_red", "bg": "background", "floor": "text" },
+		"green": { "fg": "ansi_green", "bg": "background", "floor": "text" },
+		"yellow": { "fg": "ansi_yellow", "bg": "background", "floor": "text" },
+		"blue": { "fg": "ansi_blue", "bg": "background", "floor": "text" },
+		"magenta": { "fg": "ansi_magenta", "bg": "background", "floor": "text" },
+		"cyan": { "fg": "ansi_cyan", "bg": "background", "floor": "text" },
+		"white": { "fg": "base_fg", "bg": "background", "floor": "text" },
+		"brightBlack": { "fg": "gutter_fg", "bg": "background", "floor": "quiet" },
+		"brightRed": { "fg": "ansi_red", "bg": "background", "floor": "text" },
+		"brightGreen": { "fg": "ansi_green", "bg": "background", "floor": "text" },
+		"brightYellow": { "fg": "ansi_yellow", "bg": "background", "floor": "text" },
+		"brightBlue": { "fg": "ansi_blue", "bg": "background", "floor": "text" },
+		"brightMagenta": { "fg": "ansi_magenta", "bg": "background", "floor": "text" },
+		"brightCyan": { "fg": "ansi_cyan", "bg": "background", "floor": "text" },
+		"brightWhite": { "fg": "base_fg", "bg": "background", "floor": "text" }
+	}
+}

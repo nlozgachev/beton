@@ -1,0 +1,7 @@
+{
+	"name": "@beton/target-terminal",
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts"
+	}
+}

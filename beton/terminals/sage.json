@@ -1,0 +1,26 @@
+{
+	"name": "Beton Sage",
+	"type": "light",
+	"colors": {
+		"background": "#E7EDC7",
+		"foreground": "#4C4F40",
+		"cursor": "#6E26FF",
+		"selectionBackground": "#F8FBE8",
+		"black": "#8D9084",
+		"red": "#A64E4F",
+		"green": "#367641",
+		"yellow": "#816524",
+		"blue": "#0070A0",
+		"magenta": "#875794",
+		"cyan": "#007671",
+		"white": "#4C4F40",
+		"brightBlack": "#858776",
+		"brightRed": "#A64E4F",
+		"brightGreen": "#367641",
+		"brightYellow": "#816524",
+		"brightBlue": "#0070A0",
+		"brightMagenta": "#875794",
+		"brightCyan": "#007671",
+		"brightWhite": "#4C4F40"
+	}
+}

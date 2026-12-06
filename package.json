@@ -1,0 +1,32 @@
+{
+	"name": "beton-monorepo",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && node --import tsx pipeline/generate.ts --check",
+		"generate": "node --import tsx pipeline/generate.ts",
+		"test": "vitest run",
+		"typecheck": "tsc --noEmit",
+		"lint": "oxlint",
+		"format": "oxfmt",
+		"format:check": "oxfmt --check",
+		"contrast": "node --import tsx pipeline/audit.ts",
+		"golden": "node --import tsx pipeline/golden.ts",
+		"package": "pnpm generate && cd beton && npx --yes @vscode/vsce@4.1.1 package --no-dependencies --baseImagesUrl https://github.com/nlozgachev/beton/raw/HEAD/beton -o ../beton.vsix && cd ../beton-brut && npx --yes @vscode/vsce@4.1.1 package --no-dependencies --baseImagesUrl https://github.com/nlozgachev/beton/raw/HEAD/beton-brut -o ../beton-brut.vsix",
+		"heroes": "node --import tsx pipeline/heroes.ts",
+		"logos": "node --import tsx pipeline/logos.ts"
+	},
+	"dependencies": {
+		"shiki": "4.6.0"
+	},
+	"devDependencies": {
+		"@types/node": "26.6.11",
+		"oxfmt": "0.81.0",
+		"oxlint": "1.96.0",
+		"sharp": "0.35.6",
+		"tsx": "4.23.15",
+		"typescript": "7.0.2",
+		"vitest": "5.1.2"
+	},
+	"packageManager": "pnpm@12.21.0"
+}

@@ -1,0 +1,28 @@
+{
+	"name": "Beton Walnut",
+	"polarity": "dark",
+	"surface": {
+		"editor": "#180E07",
+		"workbench": "#1D130B",
+		"currentLine": "#21160F",
+		"selection": "#312116"
+	},
+	"text": {
+		"editor": "#958E89",
+		"workbench": "#958E89"
+	},
+	"syntax": {
+		"function": "#79A037",
+		"type": "#FFFFFF",
+		"literal": "#E9C6A7",
+		"keyword": "#7E6A5C",
+		"punctuation": "#7E6A5C",
+		"comment": "#493D34"
+	},
+	"interface": {
+		"cursor": "#79A037",
+		"focus": "#79A037",
+		"badgeBackground": "#B4947D",
+		"badgeForeground": "#180E07"
+	}
+}

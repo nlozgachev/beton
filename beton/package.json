@@ -1,0 +1,71 @@
+{
+	"name": "beton",
+	"displayName": "Beton",
+	"version": "1.0.0",
+	"description": "Six tonal color themes: one surface hue and one signal each, with a derived syntax ladder.",
+	"categories": [
+		"Themes"
+	],
+	"license": "BSD-3-Clause",
+	"author": {
+		"name": "Nikita Lozgachev",
+		"url": "https://github.com/nlozgachev"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/nlozgachev/beton.git",
+		"directory": "beton"
+	},
+	"publisher": "nlozgachev",
+	"files": [
+		"icon.png",
+		"icon.svg",
+		"hero.png",
+		"themes/",
+		"tokens/",
+		"README.md",
+		"LICENSE"
+	],
+	"contributes": {
+		"themes": [
+			{
+				"label": "Beton Cotton",
+				"uiTheme": "vs",
+				"path": "./themes/cotton.json"
+			},
+			{
+				"label": "Beton Linen",
+				"uiTheme": "vs",
+				"path": "./themes/linen.json"
+			},
+			{
+				"label": "Beton Mahogany",
+				"uiTheme": "vs-dark",
+				"path": "./themes/mahogany.json"
+			},
+			{
+				"label": "Beton Pine",
+				"uiTheme": "vs-dark",
+				"path": "./themes/pine.json"
+			},
+			{
+				"label": "Beton Sage",
+				"uiTheme": "vs",
+				"path": "./themes/sage.json"
+			},
+			{
+				"label": "Beton Walnut",
+				"uiTheme": "vs-dark",
+				"path": "./themes/walnut.json"
+			}
+		]
+	},
+	"icon": "icon.png",
+	"galleryBanner": {
+		"color": "#08140E",
+		"theme": "dark"
+	},
+	"engines": {
+		"vscode": "^1.80.0"
+	}
+}

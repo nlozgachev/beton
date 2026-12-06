@@ -1,0 +1,26 @@
+{
+	"name": "Beton Brut Jasmin",
+	"type": "light",
+	"colors": {
+		"background": "#EAEAEA",
+		"foreground": "#5C5C5C",
+		"cursor": "#000000",
+		"selectionBackground": "#D4D4D4",
+		"black": "#AEAEAE",
+		"red": "#696969",
+		"green": "#4C4C4C",
+		"yellow": "#313131",
+		"blue": "#5B5B5B",
+		"magenta": "#3F3F3F",
+		"cyan": "#252525",
+		"white": "#5C5C5C",
+		"brightBlack": "#868686",
+		"brightRed": "#696969",
+		"brightGreen": "#4C4C4C",
+		"brightYellow": "#313131",
+		"brightBlue": "#5B5B5B",
+		"brightMagenta": "#3F3F3F",
+		"brightCyan": "#252525",
+		"brightWhite": "#5C5C5C"
+	}
+}

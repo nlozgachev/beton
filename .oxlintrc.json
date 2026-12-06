@@ -1,0 +1,72 @@
+{
+	"$schema": "./node_modules/oxlint/configuration_schema.json",
+	"plugins": ["typescript", "unicorn", "oxc", "import", "vitest"],
+	"categories": {
+		"correctness": "error",
+		"suspicious": "error",
+		"pedantic": "error",
+		"perf": "error"
+	},
+	"env": {
+		"builtin": true
+	},
+	"rules": {
+		"no-console": "off",
+		"no-await-in-loop": "off",
+		"no-inline-comments": "off",
+		"no-underscore-dangle": "off",
+		"no-promise-executor-return": "off",
+		"import/max-dependencies": "off",
+		"import/no-nodejs-modules": "off",
+		"unicorn/prefer-math-trunc": "off",
+		"max-lines": [
+			"error",
+			{
+				"max": 600
+			}
+		],
+		"vitest/valid-expect": [
+			"error",
+			{
+				"maxArgs": 2
+			}
+		]
+	},
+	"overrides": [
+		{
+			"files": ["targets/vscode/schema/**"],
+			"rules": {
+				"max-lines": "off",
+				"max-lines-per-function": "off",
+				"no-unused-vars": "off",
+				"no-negated-condition": "off",
+				"unicorn/no-negated-condition": "off"
+			}
+		},
+		{
+			"files": ["verify/test/**", "kernel/test/**"],
+			"rules": {
+				"vitest/no-conditional-expect": "off",
+				"vitest/no-conditional-in-test": "off",
+				"max-lines-per-function": "off"
+			}
+		},
+		{
+			"files": ["pipeline/heroes.ts"],
+			"rules": {
+				"max-lines-per-function": "off"
+			}
+		}
+	],
+	"ignorePatterns": [
+		"beton/themes/**",
+		"beton/tokens/**",
+		"beton/terminals/**",
+		"beton-brut/themes/**",
+		"beton-brut/tokens/**",
+		"beton-brut/terminals/**",
+		"verify/golden/**",
+		"verify/reports/**",
+		"preview/**"
+	]
+}

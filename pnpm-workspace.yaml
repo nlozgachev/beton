@@ -1,0 +1,11 @@
+packages:
+  - kernel
+  - design
+  - ir
+  - targets/vscode
+  - targets/terminal
+  - verify
+
+allowBuilds:
+  esbuild: true
+  sharp: true

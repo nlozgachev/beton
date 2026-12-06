@@ -1,0 +1,28 @@
+{
+	"name": "Beton Linen",
+	"polarity": "light",
+	"surface": {
+		"editor": "#F5DFCB",
+		"workbench": "#BEA893",
+		"currentLine": "#E6D3C1",
+		"selection": "#FDF2E8"
+	},
+	"text": {
+		"editor": "#554B41",
+		"workbench": "#352C23"
+	},
+	"syntax": {
+		"function": "#3C8BF0",
+		"type": "#000000",
+		"literal": "#725161",
+		"keyword": "#7F7369",
+		"punctuation": "#7F7369",
+		"comment": "#968D85"
+	},
+	"interface": {
+		"cursor": "#1579DC",
+		"focus": "#0059A7",
+		"badgeBackground": "#562603",
+		"badgeForeground": "#F5DFCB"
+	}
+}

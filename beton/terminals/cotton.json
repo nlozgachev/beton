@@ -1,0 +1,26 @@
+{
+	"name": "Beton Cotton",
+	"type": "light",
+	"colors": {
+		"background": "#FFEFF0",
+		"foreground": "#57494A",
+		"cursor": "#C00084",
+		"selectionBackground": "#FFFAFB",
+		"black": "#9F9192",
+		"red": "#AD5454",
+		"green": "#3C7C47",
+		"yellow": "#876B29",
+		"blue": "#0076A8",
+		"magenta": "#8D5D9A",
+		"cyan": "#007C77",
+		"white": "#57494A",
+		"brightBlack": "#988889",
+		"brightRed": "#AD5454",
+		"brightGreen": "#3C7C47",
+		"brightYellow": "#876B29",
+		"brightBlue": "#0076A8",
+		"brightMagenta": "#8D5D9A",
+		"brightCyan": "#007C77",
+		"brightWhite": "#57494A"
+	}
+}

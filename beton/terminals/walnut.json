@@ -1,0 +1,26 @@
+{
+	"name": "Beton Walnut",
+	"type": "dark",
+	"colors": {
+		"background": "#180E07",
+		"foreground": "#958E89",
+		"cursor": "#79A037",
+		"selectionBackground": "#312116",
+		"black": "#493D34",
+		"red": "#E48583",
+		"green": "#6BAC73",
+		"yellow": "#B99955",
+		"blue": "#3EA6E1",
+		"magenta": "#BE8BCB",
+		"cyan": "#00B0A8",
+		"white": "#958E89",
+		"brightBlack": "#665F5A",
+		"brightRed": "#E48583",
+		"brightGreen": "#6BAC73",
+		"brightYellow": "#B99955",
+		"brightBlue": "#3EA6E1",
+		"brightMagenta": "#BE8BCB",
+		"brightCyan": "#00B0A8",
+		"brightWhite": "#958E89"
+	}
+}

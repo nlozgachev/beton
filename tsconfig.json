@@ -1,0 +1,46 @@
+{
+	"compilerOptions": {
+		"target": "ES2023",
+		"lib": ["ES2023"],
+		"module": "NodeNext",
+		"moduleResolution": "NodeNext",
+		"strict": true,
+		"noUncheckedIndexedAccess": true,
+		"exactOptionalPropertyTypes": true,
+		"skipLibCheck": true,
+		"allowImportingTsExtensions": true,
+		"noEmit": true,
+		"paths": {
+			"@beton/kernel": ["./kernel/src/index.ts"],
+			"@beton/design": ["./design/src/index.ts"],
+			"@beton/ir": ["./ir/src/index.ts"],
+			"@beton/target-vsc": ["./targets/vscode/src/index.ts"],
+			"@beton/target-terminal": ["./targets/terminal/src/index.ts"],
+			"@beton/verify": ["./verify/src/index.ts"]
+		},
+		"types": ["node"],
+		"noImplicitOverride": true,
+		"noImplicitReturns": true,
+		"noFallthroughCasesInSwitch": true,
+		"noUnusedLocals": true,
+		"noUnusedParameters": true,
+		"noPropertyAccessFromIndexSignature": true,
+		"allowUnreachableCode": false,
+		"allowUnusedLabels": false,
+		"forceConsistentCasingInFileNames": true,
+		"strictBuiltinIteratorReturn": true,
+		"noUncheckedSideEffectImports": true,
+		"verbatimModuleSyntax": true,
+		"isolatedModules": true
+	},
+	"include": [
+		"kernel/src",
+		"kernel/test",
+		"design/src",
+		"ir/src",
+		"targets/*/src",
+		"verify/src",
+		"verify/test",
+		"pipeline"
+	]
+}

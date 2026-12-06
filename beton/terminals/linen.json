@@ -1,0 +1,26 @@
+{
+	"name": "Beton Linen",
+	"type": "light",
+	"colors": {
+		"background": "#F5DFCB",
+		"foreground": "#554B41",
+		"cursor": "#3C8BF0",
+		"selectionBackground": "#FDF2E8",
+		"black": "#968D85",
+		"red": "#9F4849",
+		"green": "#30703C",
+		"yellow": "#7A601E",
+		"blue": "#006A98",
+		"magenta": "#81518E",
+		"cyan": "#00706B",
+		"white": "#554B41",
+		"brightBlack": "#8A7F74",
+		"brightRed": "#9F4849",
+		"brightGreen": "#30703C",
+		"brightYellow": "#7A601E",
+		"brightBlue": "#006A98",
+		"brightMagenta": "#81518E",
+		"brightCyan": "#00706B",
+		"brightWhite": "#554B41"
+	}
+}

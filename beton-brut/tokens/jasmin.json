@@ -1,0 +1,28 @@
+{
+	"name": "Beton Brut Jasmin",
+	"polarity": "light",
+	"surface": {
+		"editor": "#EAEAEA",
+		"workbench": "#E4E4E4",
+		"currentLine": "#DCDCDC",
+		"selection": "#D4D4D4"
+	},
+	"text": {
+		"editor": "#5C5C5C",
+		"workbench": "#767676"
+	},
+	"syntax": {
+		"function": "#000000",
+		"type": "#242424",
+		"literal": "#555555",
+		"keyword": "#3A3A3A",
+		"punctuation": "#3A3A3A",
+		"comment": "#AEAEAE"
+	},
+	"interface": {
+		"cursor": "#000000",
+		"focus": "#000000",
+		"badgeBackground": "#242424",
+		"badgeForeground": "#EAEAEA"
+	}
+}

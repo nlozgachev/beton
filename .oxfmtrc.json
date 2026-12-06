@@ -1,0 +1,21 @@
+{
+	"$schema": "./node_modules/oxfmt/configuration_schema.json",
+	"useTabs": true,
+	"tabWidth": 2,
+	"printWidth": 120,
+	"endOfLine": "lf",
+	"objectWrap": "preserve",
+	"ignorePatterns": [
+		"beton/themes/**",
+		"beton/tokens/**",
+		"beton/terminals/**",
+		"beton-brut/themes/**",
+		"beton-brut/tokens/**",
+		"beton-brut/terminals/**",
+		"verify/golden/**",
+		"verify/reports/**",
+		"preview/**",
+		"targets/vscode/schema/**",
+		"pnpm-lock.yaml"
+	]
+}
