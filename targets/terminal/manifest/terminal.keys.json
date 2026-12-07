@@ -1,5 +1,5 @@
 {
-	"_readme": "Per-key manifest for the generic terminal target (ANSI-16 + background/foreground/cursor/selection). Roles are the same IR tokens the vscode target uses; this file is the terminal binding. Terminal emulators (iTerm2, kitty, alacritty, Warp) wrap these 19 values in their own formats.",
+	"_readme": "Per-key manifest for the generic terminal target (ANSI-16 + background/foreground/cursor/selection). Roles are the same IR tokens the vscode target uses; this file is the terminal binding. Terminal emulators (iTerm2, kitty, alacritty, Warp) wrap these 19 values in their own formats. Bright rungs resolve to ansi_bright_<name>: the same hue one step further from the surface, so the emphasis channel carries information instead of duplicating the normal rung.",
 	"floors": {
 		"text": 4.5,
 		"quiet": 3.0
@@ -18,12 +18,12 @@
 		"cyan": { "fg": "ansi_cyan", "bg": "background", "floor": "text" },
 		"white": { "fg": "base_fg", "bg": "background", "floor": "text" },
 		"brightBlack": { "fg": "gutter_fg", "bg": "background", "floor": "quiet" },
-		"brightRed": { "fg": "ansi_red", "bg": "background", "floor": "text" },
-		"brightGreen": { "fg": "ansi_green", "bg": "background", "floor": "text" },
-		"brightYellow": { "fg": "ansi_yellow", "bg": "background", "floor": "text" },
-		"brightBlue": { "fg": "ansi_blue", "bg": "background", "floor": "text" },
-		"brightMagenta": { "fg": "ansi_magenta", "bg": "background", "floor": "text" },
-		"brightCyan": { "fg": "ansi_cyan", "bg": "background", "floor": "text" },
+		"brightRed": { "fg": "ansi_bright_red", "bg": "background", "floor": "text" },
+		"brightGreen": { "fg": "ansi_bright_green", "bg": "background", "floor": "text" },
+		"brightYellow": { "fg": "ansi_bright_yellow", "bg": "background", "floor": "text" },
+		"brightBlue": { "fg": "ansi_bright_blue", "bg": "background", "floor": "text" },
+		"brightMagenta": { "fg": "ansi_bright_magenta", "bg": "background", "floor": "text" },
+		"brightCyan": { "fg": "ansi_bright_cyan", "bg": "background", "floor": "text" },
 		"brightWhite": { "fg": "base_fg", "bg": "background", "floor": "text" }
 	}
 }

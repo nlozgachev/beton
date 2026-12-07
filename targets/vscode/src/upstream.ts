@@ -1,12 +1,23 @@
 /**
  * targets/vscode/upstream.ts — the imported upstream registry.
  *
- * targets/vscode/schema/ vendors the registerColor() key list from
- * microsoft/vscode (platform/theme/common/colors) per release. The pipeline
- * diffs the manifest against it: an unassigned key is a visible task, not a
- * silent fallback to stock defaults. Decoration families registered outside
- * the platform registry (gitDecoration.*, testing.*, debug.*, notebook.*)
- * are not in this list and need their own vendoring pass.
+ * targets/vscode/schema/upstream-keys.txt is every colour id the shipped
+ * workbench registers for the release the themes are built against (VS Code
+ * 1.149). The pipeline diffs the manifest against it: an unassigned key is a
+ * visible task, not a silent fallback to stock defaults.
+ *
+ * The list is extracted from the registration function in the bundle
+ * (`Ie("some.color.id", …)` in workbench.desktop.main.js) plus the `git`
+ * extension's contributed colours, which are registered outside the platform.
+ * Re-extract it when bumping the supported VS Code release:
+ *
+ *   node -e 'const src=require("fs").readFileSync(process.argv[1],"utf8");
+ *     const ids=new Set([...src.matchAll(/\bIe\("([a-z][A-Za-z0-9]*(?:\.[A-Za-z0-9]+)*)"/g)].map(m=>m[1]));
+ *     console.log([...ids].sort().join("\n"))' \
+ *     "/Applications/Visual Studio Code.app/Contents/Resources/app/out/vs/workbench/workbench.desktop.main.js"
+ *
+ * Do not add non-colour tokens (fontSize.*, cornerRadius.*, workbench.action.*):
+ * a registry containing them makes the drift report understate real gaps.
  */
 
 import { readFileSync } from "node:fs";

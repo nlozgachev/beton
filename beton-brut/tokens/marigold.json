@@ -17,7 +17,7 @@
 		"literal": "#7C7C7C",
 		"keyword": "#424242",
 		"punctuation": "#424242",
-		"comment": "#BBBBBB"
+		"comment": "#AEAEAE"
 	},
 	"interface": {
 		"cursor": "#DD4900",

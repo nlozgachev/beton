@@ -34,6 +34,7 @@ export interface ManifestRoleSpec {
 		| "lift"
 		| "mix"
 		| "ansi"
+		| "ansi_bright"
 		| "signal"
 		| "hue_dark"
 		| "wash";
@@ -82,6 +83,7 @@ export function roleRefs(spec: ManifestRoleSpec): string[] {
 		case "mix":
 			return [spec.ref!];
 		case "ansi":
+		case "ansi_bright":
 			return [];
 		case "hue_dark":
 			return ["bg"];
@@ -363,6 +365,28 @@ export interface DeriveContext extends Polarity {
 	tokens: TokenSet;
 }
 
+/**
+ * ANSI bright variants: the emphasis channel of the 16-colour palette. The
+ * normal set is solved to one contrast target, which lands every hue on a
+ * near-equal lightness; without a second rung `brightRed` ships identical to
+ * `red` and TUIs (git, ls, prompt themes) lose their emphasis. Bright is the
+ * same hue pushed 7 L* further from the surface, floored at the normal
+ * target so it never becomes less readable than the colour it emphasises.
+ */
+function ansiBrightSet(pal: Polarity & { tokens: TokenSet }): Record<string, string> {
+	const normal = ansiSet(pal, defaultAnsiContrast(pal.polarity));
+	const bg = pal.tokens["bg"]!.hex;
+	const bgL = hexToLch(bg).L;
+	const dir = bgL > 55 ? -1 : 1;
+	const floor = defaultAnsiContrast(pal.polarity);
+	const out: Record<string, string> = {};
+	for (const [name, hex] of Object.entries(normal)) {
+		const { L, C, H } = hexToLch(hex);
+		const candidate = lchFit(Math.max(2, Math.min(98, L + dir * 7)), C, H) ?? hex;
+		out[name] = contrast(candidate, bg) >= floor && candidate !== hex ? candidate : hex;
+	}
+	return out;
+}
 type Derivation = ManifestRoleSpec["derive"];
 
 /** One handler per derivation kind; the switch lives in DERIVERS, not in a body. */
@@ -453,6 +477,11 @@ const DERIVERS: Record<Derivation, Deriver> = {
 		rule: `ansi: ${spec.name} hue ${ANSI_HUES[spec.name!]}°, >=${spec.floor ?? defaultAnsiContrast(ctx.polarity)}:1 on bg`,
 	}),
 
+	ansi_bright: (ctx, spec) => ({
+		hex: ansiBrightMemo(ctx)[spec.name!] ?? ctx.tokens["fn"]!.hex,
+		rule: `ansi_bright: ${spec.name} 7 L* further from bg than ansi_${spec.name}, >=${defaultAnsiContrast(ctx.polarity)}:1 on bg`,
+	}),
+
 	signal: (ctx, spec) => ({
 		hex: signalFit(ctx, spec.hue!, spec.floor ?? 4.5, spec.surfaces ?? ["bg"]),
 		rule: `signal: hue ${spec.hue}°, >=${spec.floor ?? 4.5}:1 on [${(spec.surfaces ?? ["bg"]).join(",")}]`,
@@ -501,12 +530,21 @@ function defaultAnsiContrast(polarity: "dark" | "light"): number {
 }
 
 const ANSI_MEMO = new WeakMap<DeriveContext, Record<string, string>>();
+const ANSI_BRIGHT_MEMO = new WeakMap<DeriveContext, Record<string, string>>();
 
 function ansiMemo(ctx: DeriveContext): Record<string, string> {
 	const hit = ANSI_MEMO.get(ctx);
 	if (hit) return hit;
 	const set = ansiSet(ctx, defaultAnsiContrast(ctx.polarity));
 	ANSI_MEMO.set(ctx, set);
+	return set;
+}
+
+function ansiBrightMemo(ctx: DeriveContext): Record<string, string> {
+	const hit = ANSI_BRIGHT_MEMO.get(ctx);
+	if (hit) return hit;
+	const set = ansiBrightSet(ctx);
+	ANSI_BRIGHT_MEMO.set(ctx, set);
 	return set;
 }
 

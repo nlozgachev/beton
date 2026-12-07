@@ -7,7 +7,7 @@
 			"spans": [
 				{
 					"text": "// Rate limit middleware",
-					"color": "#BBBBBB"
+					"color": "#AEAEAE"
 				}
 			]
 		},
@@ -405,7 +405,7 @@
 			"spans": [
 				{
 					"text": "# Parse concrete batch records",
-					"color": "#BBBBBB"
+					"color": "#AEAEAE"
 				}
 			]
 		},
@@ -518,7 +518,7 @@
 				},
 				{
 					"text": "# mm",
-					"color": "#BBBBBB"
+					"color": "#AEAEAE"
 				}
 			]
 		},
@@ -803,7 +803,7 @@
 			"spans": [
 				{
 					"text": "// Proportion computes the cement ratio.",
-					"color": "#BBBBBB"
+					"color": "#AEAEAE"
 				}
 			]
 		},

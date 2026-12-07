@@ -6,7 +6,7 @@
 		"foreground": "#5C5C5C",
 		"cursor": "#F218D0",
 		"selectionBackground": "#D4D4D4",
-		"black": "#BBBBBB",
+		"black": "#AEAEAE",
 		"red": "#A74F4F",
 		"green": "#347440",
 		"yellow": "#816624",
@@ -15,12 +15,12 @@
 		"cyan": "#007771",
 		"white": "#5C5C5C",
 		"brightBlack": "#868686",
-		"brightRed": "#A74F4F",
-		"brightGreen": "#347440",
-		"brightYellow": "#816624",
-		"brightBlue": "#0071A1",
-		"brightMagenta": "#885895",
-		"brightCyan": "#007771",
+		"brightRed": "#933E3F",
+		"brightGreen": "#216230",
+		"brightYellow": "#6E5512",
+		"brightBlue": "#005F89",
+		"brightMagenta": "#764783",
+		"brightCyan": "#00645F",
 		"brightWhite": "#5C5C5C"
 	}
 }

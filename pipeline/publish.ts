@@ -7,9 +7,14 @@
  * CI.
  *
  * Usage:
- *   pnpm publish --oidc               # from a GitHub Actions workflow
- *   pnpm publish --pat $VSCE_PAT      # locally
- *   pnpm publish --oidc beton         # one extension only
+ *   pnpm run publish --oidc              # from a GitHub Actions workflow
+ *   pnpm run publish --pat $VSCE_PAT     # locally
+ *   pnpm run publish --oidc beton        # one extension only
+ *
+ * Invoke through `pnpm run`, not bare `pnpm publish`: the latter is pnpm's
+ * own registry command and rejects these flags. pnpm forwards flags after
+ * the script name, so `--` is neither needed nor accepted (it would be
+ * passed through to the script as a literal argument).
  */
 
 import { execFileSync } from "node:child_process";
@@ -41,7 +46,7 @@ function main(): void {
 	const [only] = positionals;
 	const chosen = only === undefined ? PACKAGES : [only];
 	if (positionals.length > 1 || (only !== undefined && !PACKAGES.includes(only as never))) {
-		console.error(`Usage: pnpm publish [--oidc | --pat <token>] [--pre-release] [${PACKAGES.join("|")}]`);
+		console.error(`Usage: pnpm run publish [--oidc | --pat <token>] [--pre-release] [${PACKAGES.join("|")}]`);
 		process.exitCode = 1;
 		return;
 	}

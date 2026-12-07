@@ -3,7 +3,7 @@
 	"private": true,
 	"type": "module",
 	"scripts": {
-		"check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && node --import tsx pipeline/generate.ts --check",
+		"check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test && node --import tsx pipeline/generate.ts --check && node --import tsx pipeline/audit.ts --check",
 		"generate": "node --import tsx pipeline/generate.ts",
 		"test": "vitest run",
 		"typecheck": "tsc --noEmit",

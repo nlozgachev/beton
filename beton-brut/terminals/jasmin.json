@@ -15,12 +15,12 @@
 		"cyan": "#252525",
 		"white": "#5C5C5C",
 		"brightBlack": "#868686",
-		"brightRed": "#696969",
-		"brightGreen": "#4C4C4C",
-		"brightYellow": "#313131",
-		"brightBlue": "#5B5B5B",
-		"brightMagenta": "#3F3F3F",
-		"brightCyan": "#252525",
+		"brightRed": "#585858",
+		"brightGreen": "#3C3C3C",
+		"brightYellow": "#222222",
+		"brightBlue": "#4A4A4A",
+		"brightMagenta": "#303030",
+		"brightCyan": "#171717",
 		"brightWhite": "#5C5C5C"
 	}
 }

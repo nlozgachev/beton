@@ -29,22 +29,39 @@ export function emitColors(ir: ThemeIR, manifest: KeyManifest): Record<string, s
 	return colors;
 }
 
-/** TextMate rules, role-mapped (the shipped scope table). */
-const TEXTMATE_RULES: ReadonlyArray<{ name?: string; scope: readonly string[]; role: string }> = [
-	{ scope: [], role: "base_fg" },
-	{ name: "Comments", scope: ["comment", "punctuation.definition.comment"], role: "comment" },
+/**
+ * TextMate rules, role-mapped. Every rule carries a fontStyle so the theme
+ * never inherits a bold/italic from a grammar or from another theme: emphasis
+ * (markdown bold, italic, strikethrough) is re-stated here rather than reset
+ * globally, because a global `fontStyle: ""` would also flatten it.
+ */
+const TEXTMATE_RULES: ReadonlyArray<{
+	name?: string;
+	scope: readonly string[];
+	role: string;
+	fontStyle?: string;
+}> = [
+	{ scope: [], role: "base_fg", fontStyle: "" },
+	{ name: "Comments", scope: ["comment", "punctuation.definition.comment"], role: "comment", fontStyle: "" },
 	{
 		name: "Punctuation and symbolic operators",
 		scope: ["punctuation", "keyword.operator", "keyword.symbol", "meta.brace"],
 		role: "punct",
+		fontStyle: "",
 	},
-	{ name: "Reserved words", scope: ["keyword", "storage"], role: "kw" },
+	{ name: "Reserved words", scope: ["keyword", "storage"], role: "kw", fontStyle: "" },
 	{
 		name: "Embedded expressions and attributes",
 		scope: ["meta.embedded", "storage.modifier.attribute.swift"],
 		role: "base_fg",
+		fontStyle: "",
 	},
-	{ name: "Function names", scope: ["entity.name.function", "support.function", "variable.function"], role: "fn" },
+	{
+		name: "Function names",
+		scope: ["entity.name.function", "support.function", "variable.function"],
+		role: "fn",
+		fontStyle: "",
+	},
 	{
 		name: "Type names",
 		scope: [
@@ -56,6 +73,7 @@ const TEXTMATE_RULES: ReadonlyArray<{ name?: string; scope: readonly string[]; r
 			"storage.type.haskell",
 		],
 		role: "type_fg",
+		fontStyle: "",
 	},
 	{
 		name: "Literal values and interpolation delimiters",
@@ -69,17 +87,103 @@ const TEXTMATE_RULES: ReadonlyArray<{ name?: string; scope: readonly string[]; r
 			"string keyword.format.specifier",
 		],
 		role: "literal",
+		fontStyle: "",
+	},
+	{
+		name: "Property keys and attributes",
+		scope: ["support.type.property-name", "entity.other.attribute-name", "meta.object-literal.key"],
+		role: "kw",
+		fontStyle: "",
+	},
+	{
+		name: "Member access",
+		scope: ["variable.other.property", "variable.other.object.property"],
+		role: "base_fg",
+		fontStyle: "",
+	},
+	{
+		name: "Tag names",
+		scope: ["entity.name.tag"],
+		role: "kw",
+		fontStyle: "",
+	},
+	{
+		name: "Markdown headings",
+		scope: ["markup.heading", "punctuation.definition.heading"],
+		role: "type_fg",
+		fontStyle: "bold",
+	},
+	{
+		name: "Markdown emphasis",
+		scope: ["markup.italic"],
+		role: "base_fg",
+		fontStyle: "italic",
+	},
+	{
+		name: "Markdown strong",
+		scope: ["markup.bold"],
+		role: "base_fg",
+		fontStyle: "bold",
+	},
+	{
+		name: "Markdown strikethrough",
+		scope: ["markup.strikethrough"],
+		role: "base_fg",
+		fontStyle: "strikethrough",
+	},
+	{
+		name: "Markdown inline code",
+		scope: ["markup.inline.raw", "markup.raw.inline"],
+		role: "literal",
+		fontStyle: "",
+	},
+	{
+		name: "Markdown links",
+		scope: ["markup.underline.link", "string.other.link"],
+		role: "literal",
+		fontStyle: "underline",
+	},
+	{
+		name: "Diff inserted",
+		scope: ["markup.inserted.diff", "meta.diff.header.to-file"],
+		role: "git_added",
+		fontStyle: "",
+	},
+	{
+		name: "Diff deleted",
+		scope: ["markup.deleted.diff", "meta.diff.header.from-file"],
+		role: "git_deleted",
+		fontStyle: "",
+	},
+	{
+		name: "Diff header",
+		scope: ["meta.diff.range", "meta.diff.header"],
+		role: "punct",
+		fontStyle: "",
+	},
+	{
+		name: "Invalid",
+		scope: ["invalid", "invalid.illegal"],
+		role: "error_fg",
+		fontStyle: "",
+	},
+	{
+		name: "Deprecated",
+		scope: ["invalid.deprecated"],
+		role: "comment",
+		fontStyle: "strikethrough",
 	},
 	{
 		name: "Regular expressions",
 		scope: ["string.regexp", "string.regexp punctuation", "string.regexp keyword", "string.regexp keyword.operator"],
 		role: "base_fg",
+		fontStyle: "",
 	},
 ];
 
 export function tokenColors(ir: ThemeIR): unknown[] {
-	return TEXTMATE_RULES.map(({ name, scope, role }) => {
-		const settings = { foreground: ir.tokens[role]!.hex, ...(scope.length === 0 ? { fontStyle: "" } : {}) };
+	return TEXTMATE_RULES.map(({ name, scope, role, fontStyle }) => {
+		const settings = { foreground: ir.tokens[role]!.hex, ...(fontStyle === undefined ? {} : { fontStyle }) };
 		return scope.length === 0 ? { settings } : { name, scope, settings };
 	});
 }
@@ -88,7 +192,6 @@ export function tokenColors(ir: ThemeIR): unknown[] {
 export function semanticTokenColors(ir: ThemeIR): Record<string, unknown> {
 	const t = (role: string) => ir.tokens[role]!.hex;
 	return {
-		"*": { bold: false, italic: false },
 		keyword: t("kw"),
 		variable: t("base_fg"),
 		property: t("base_fg"),
@@ -103,9 +206,31 @@ export function semanticTokenColors(ir: ThemeIR): Record<string, unknown> {
 		interface: t("type_fg"),
 		struct: t("type_fg"),
 		typeParameter: t("type_fg"),
+		namespace: t("type_fg"),
+		enumMember: t("literal"),
 		number: t("literal"),
 		string: t("literal"),
 		regexp: t("base_fg"),
+		// Read-only bindings are the same colour as variables: this theme
+		// distinguishes by role, not by mutability.
+		"variable.readonly": t("base_fg"),
+		"property.readonly": t("base_fg"),
+		// Standard-library names stay in the field: the accent belongs to
+		// what the code declares, not what it imports.
+		"variable.defaultLibrary": t("base_fg"),
+		"type.defaultLibrary": t("type_fg"),
+		label: t("kw"),
+		macro: t("fn"),
+		decorator: t("fn"),
+		event: t("base_fg"),
+		modifier: t("kw"),
+		selfKeyword: t("kw"),
+		deprecated: { foreground: t("comment"), strikethrough: true },
+		// Declarations are the definition site of a role: same colour, so a
+		// symbol does not change hue when you jump to where it is defined.
+		"variable.declaration": t("base_fg"),
+		"function.declaration": t("fn"),
+		"type.declaration": t("type_fg"),
 	};
 }
 

@@ -1,5 +1,5 @@
 {
-	"_readme": "Per-key manifest for the vscode target. 'roles' declares every derived colour once: derivation kind, the role(s) it comes from, the surface(s) it must clear, and its floor. 'keys' declares every VS Code colour key once: the role it emits ('value', or 'fg' paired with the 'bg' key it sits on), an optional alpha, an optional 'check' gate for value-only keys (borders, accents), and 'standalone' for backgrounds that intentionally host no declared foreground. Floors are policy: text 4.5 (active text), quiet 3.0 (inactive labels, line numbers, placeholders, de-emphasised states), nont 3.0 (borders, accents, markers), texture 2.0 (guides, whitespace). palettes.json is the target-agnostic contract; this file is the vscode binding. POLICY: distinctiveness comes from colour changes (bands, washes, tints), never from HC-style border usage \u2014 contrastBorder/contrastActiveBorder are deliberately unassigned.",
+	"_readme": "Per-key manifest for the vscode target. 'roles' declares every derived colour once: derivation kind, the role(s) it comes from, the surface(s) it must clear, and its floor. 'keys' declares every VS Code colour key once: the role it emits ('value', or 'fg' paired with the 'bg' key it sits on), an optional alpha, an optional 'check' gate for value-only keys (borders, accents), and 'standalone' for backgrounds that intentionally host no declared foreground. Floors are policy: text 4.5 (active text), quiet 3.0 (inactive labels, line numbers, placeholders, de-emphasised states), nont 3.0 (borders, accents, markers), texture 2.0 (guides, whitespace). palettes.json is the target-agnostic contract; this file is the vscode binding. POLICY: distinctiveness comes from colour changes (bands, washes, tints), never from HC-style border usage — contrastBorder/contrastActiveBorder are deliberately unassigned. The remaining unassigned upstream families are VS Code's experimental Agents window and modern* UI skin (agents*, modern*, activeSessionView, agentFeedback*), which are not part of the stable workbench and are left to the stock values; 'pnpm generate' prints the list on every run. OPACITY KEYS: keys whose value is an opacity multiplier rather than a palette colour (minimap.foregroundOpacity) are deliberately unassigned — theming them to a low-alpha value scales the whole minimap down and makes it disappear.",
 	"floors": {
 		"text": 4.5,
 		"quiet": 3.0,
@@ -101,6 +101,30 @@
 		},
 		"ansi_cyan": {
 			"derive": "ansi",
+			"name": "cyan"
+		},
+		"ansi_bright_red": {
+			"derive": "ansi_bright",
+			"name": "red"
+		},
+		"ansi_bright_green": {
+			"derive": "ansi_bright",
+			"name": "green"
+		},
+		"ansi_bright_yellow": {
+			"derive": "ansi_bright",
+			"name": "yellow"
+		},
+		"ansi_bright_blue": {
+			"derive": "ansi_bright",
+			"name": "blue"
+		},
+		"ansi_bright_magenta": {
+			"derive": "ansi_bright",
+			"name": "magenta"
+		},
+		"ansi_bright_cyan": {
+			"derive": "ansi_bright",
 			"name": "cyan"
 		},
 		"error_fg": {
@@ -504,8 +528,7 @@
 	},
 	"keys": {
 		"foreground": {
-			"value": "base",
-			"standalone": true
+			"value": "menu_fg"
 		},
 		"focusBorder": {
 			"value": "chrome_accent",
@@ -1296,32 +1319,32 @@
 			"floor": "quiet"
 		},
 		"terminal.ansiBrightRed": {
-			"fg": "ansi_red",
+			"fg": "ansi_bright_red",
 			"bg": "terminal.background",
 			"floor": "text"
 		},
 		"terminal.ansiBrightGreen": {
-			"fg": "ansi_green",
+			"fg": "ansi_bright_green",
 			"bg": "terminal.background",
 			"floor": "text"
 		},
 		"terminal.ansiBrightYellow": {
-			"fg": "ansi_yellow",
+			"fg": "ansi_bright_yellow",
 			"bg": "terminal.background",
 			"floor": "text"
 		},
 		"terminal.ansiBrightBlue": {
-			"fg": "ansi_blue",
+			"fg": "ansi_bright_blue",
 			"bg": "terminal.background",
 			"floor": "text"
 		},
 		"terminal.ansiBrightMagenta": {
-			"fg": "ansi_magenta",
+			"fg": "ansi_bright_magenta",
 			"bg": "terminal.background",
 			"floor": "text"
 		},
 		"terminal.ansiBrightCyan": {
-			"fg": "ansi_cyan",
+			"fg": "ansi_bright_cyan",
 			"bg": "terminal.background",
 			"floor": "text"
 		},
@@ -1329,6 +1352,31 @@
 			"fg": "base_fg",
 			"bg": "terminal.background",
 			"floor": "text"
+		},
+		"terminal.selectionBackground": {
+			"value": "sel",
+			"standalone": true
+		},
+		"terminal.inactiveSelectionBackground": {
+			"value": "sel",
+			"alpha": 0.6,
+			"standalone": true
+		},
+		"terminal.selectionForeground": {
+			"fg": "base_fg",
+			"bg": "terminal.selectionBackground",
+			"floor": "text"
+		},
+		"terminalCursor.foreground": {
+			"value": "cursor_accent",
+			"check": {
+				"vs": ["terminal.background"],
+				"floor": "nont"
+			}
+		},
+		"terminalCursor.background": {
+			"value": "bg",
+			"standalone": true
 		},
 		"quickInputList.focusForeground": {
 			"fg": "menu_fg",
@@ -2684,6 +2732,2872 @@
 				"fg": "dim_on_line",
 				"over": "editor.background",
 				"floor": 2.5
+			}
+		},
+		"editorGutter.background": {
+			"value": "bg",
+			"standalone": true
+		},
+		"editorGutter.addedBackground": {
+			"value": "git_added",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			},
+			"standalone": true
+		},
+		"editorGutter.modifiedBackground": {
+			"value": "git_modified",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			},
+			"standalone": true
+		},
+		"editorGutter.deletedBackground": {
+			"value": "git_deleted",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			},
+			"standalone": true
+		},
+		"editorGutter.addedSecondaryBackground": {
+			"value": "git_added",
+			"alpha": 0.5,
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			},
+			"standalone": true
+		},
+		"editorGutter.modifiedSecondaryBackground": {
+			"value": "git_modified",
+			"alpha": 0.5,
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			},
+			"standalone": true
+		},
+		"editorGutter.deletedSecondaryBackground": {
+			"value": "git_deleted",
+			"alpha": 0.5,
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			},
+			"standalone": true
+		},
+		"editorGutter.foldingControlForeground": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"editorGutter.commentGlyphForeground": {
+			"value": "punct",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"editorGutter.commentUnresolvedGlyphForeground": {
+			"value": "warning_fg",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"editorGutter.commentDraftGlyphForeground": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"editorGutter.commentRangeForeground": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"editorGutter.itemBackground": {
+			"value": "hover",
+			"standalone": true
+		},
+		"editorGutter.itemGlyphForeground": {
+			"fg": "menu_fg",
+			"bg": "editorGutter.itemBackground",
+			"floor": "text"
+		},
+		"editorOverviewRuler.background": {
+			"value": "bg",
+			"standalone": true
+		},
+		"editorOverviewRuler.border": {
+			"value": "guide_fg",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "texture"
+			}
+		},
+		"editorOverviewRuler.addedForeground": {
+			"value": "git_added",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"editorOverviewRuler.deletedForeground": {
+			"value": "git_deleted",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"editorOverviewRuler.modifiedForeground": {
+			"value": "git_modified",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"editorOverviewRuler.errorForeground": {
+			"value": "error_fg",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"editorOverviewRuler.warningForeground": {
+			"value": "warning_fg",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"editorOverviewRuler.infoForeground": {
+			"value": "info_fg",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"editorOverviewRuler.bracketMatchForeground": {
+			"value": "punct",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"editorOverviewRuler.commentForeground": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"editorOverviewRuler.commentUnresolvedForeground": {
+			"value": "warning_fg",
+			"alpha": 0.8,
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"editorOverviewRuler.commentDraftForeground": {
+			"value": "inactive_fg",
+			"alpha": 0.6,
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"editorOverviewRuler.rangeHighlightForeground": {
+			"value": "punct",
+			"alpha": 0.6,
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "texture"
+			}
+		},
+		"editorOverviewRuler.wordHighlightForeground": {
+			"value": "menu_fg",
+			"alpha": 0.5,
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"editorOverviewRuler.wordHighlightStrongForeground": {
+			"value": "menu_fg",
+			"alpha": 0.7,
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"editorOverviewRuler.wordHighlightTextForeground": {
+			"value": "menu_fg",
+			"alpha": 0.6,
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"editorOverviewRuler.inlineChatInserted": {
+			"value": "git_added",
+			"alpha": 0.8,
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"editorOverviewRuler.inlineChatRemoved": {
+			"value": "git_deleted",
+			"alpha": 0.8,
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"symbolIcon.arrayForeground": {
+			"value": "literal"
+		},
+		"symbolIcon.booleanForeground": {
+			"value": "literal"
+		},
+		"symbolIcon.nullForeground": {
+			"value": "literal"
+		},
+		"symbolIcon.numberForeground": {
+			"value": "literal"
+		},
+		"symbolIcon.stringForeground": {
+			"value": "literal"
+		},
+		"symbolIcon.constantForeground": {
+			"value": "literal"
+		},
+		"symbolIcon.colorForeground": {
+			"value": "literal"
+		},
+		"symbolIcon.unitForeground": {
+			"value": "literal"
+		},
+		"symbolIcon.keyForeground": {
+			"value": "literal"
+		},
+		"symbolIcon.snippetForeground": {
+			"value": "literal"
+		},
+		"symbolIcon.textForeground": {
+			"value": "base_fg"
+		},
+		"symbolIcon.classForeground": {
+			"value": "type_fg"
+		},
+		"symbolIcon.interfaceForeground": {
+			"value": "type_fg"
+		},
+		"symbolIcon.structForeground": {
+			"value": "type_fg"
+		},
+		"symbolIcon.typeParameterForeground": {
+			"value": "type_fg"
+		},
+		"symbolIcon.enumeratorForeground": {
+			"value": "type_fg"
+		},
+		"symbolIcon.enumeratorMemberForeground": {
+			"value": "type_fg"
+		},
+		"symbolIcon.moduleForeground": {
+			"value": "type_fg"
+		},
+		"symbolIcon.namespaceForeground": {
+			"value": "type_fg"
+		},
+		"symbolIcon.packageForeground": {
+			"value": "type_fg"
+		},
+		"symbolIcon.functionForeground": {
+			"value": "fn"
+		},
+		"symbolIcon.methodForeground": {
+			"value": "fn"
+		},
+		"symbolIcon.constructorForeground": {
+			"value": "fn"
+		},
+		"symbolIcon.variableForeground": {
+			"value": "base_fg"
+		},
+		"symbolIcon.fieldForeground": {
+			"value": "base_fg"
+		},
+		"symbolIcon.propertyForeground": {
+			"value": "base_fg"
+		},
+		"symbolIcon.objectForeground": {
+			"value": "base_fg"
+		},
+		"symbolIcon.eventForeground": {
+			"value": "base_fg"
+		},
+		"symbolIcon.fileForeground": {
+			"value": "base_fg"
+		},
+		"symbolIcon.folderForeground": {
+			"value": "base_fg"
+		},
+		"symbolIcon.referenceForeground": {
+			"value": "base_fg"
+		},
+		"symbolIcon.keywordForeground": {
+			"value": "kw"
+		},
+		"symbolIcon.operatorForeground": {
+			"value": "kw"
+		},
+		"terminal.border": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["terminal.background"],
+				"floor": "nont"
+			}
+		},
+		"terminal.dropBackground": {
+			"value": "chrome_accent",
+			"alpha": 0.15,
+			"standalone": true
+		},
+		"terminal.findMatchBackground": {
+			"value": "find_match",
+			"hostsText": {
+				"fg": "base_fg",
+				"over": "terminal.background",
+				"floor": 4.5
+			}
+		},
+		"terminal.findMatchHighlightBackground": {
+			"value": "find_match_soft",
+			"hostsText": {
+				"fg": "base_fg",
+				"over": "terminal.background",
+				"floor": 4.5
+			}
+		},
+		"terminal.findMatchBorder": {
+			"value": "fn_on_bg",
+			"alpha": 0.7
+		},
+		"terminal.findMatchHighlightBorder": {
+			"value": "fn_on_bg",
+			"alpha": 0.4
+		},
+		"terminal.hoverHighlightBackground": {
+			"value": "hover",
+			"hostsText": {
+				"fg": "base_fg",
+				"over": "terminal.background",
+				"floor": 2.5
+			}
+		},
+		"terminal.initialHintForeground": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["terminal.background"],
+				"floor": "quiet"
+			}
+		},
+		"terminal.tab.activeBorder": {
+			"value": "chrome_accent",
+			"check": {
+				"vs": ["terminal.background"],
+				"floor": "nont"
+			}
+		},
+		"editor.placeholder.foreground": {
+			"value": "gutter_fg",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "quiet"
+			}
+		},
+		"editor.inactiveLineHighlightBackground": {
+			"value": "line",
+			"alpha": 0.5,
+			"hostsText": {
+				"fg": "base_fg",
+				"over": "editor.background",
+				"floor": 4.5
+			}
+		},
+		"editor.rangeHighlightBackground": {
+			"value": "line",
+			"alpha": 0.6,
+			"hostsText": {
+				"fg": "base_fg",
+				"over": "editor.background",
+				"floor": 4.5
+			}
+		},
+		"editor.rangeHighlightBorder": {
+			"value": "fn_on_bg",
+			"alpha": 0.3
+		},
+		"editor.wordHighlightStrongBackground": {
+			"value": "hover",
+			"alpha": 0.6,
+			"hostsText": {
+				"fg": "base_fg",
+				"over": "editor.background",
+				"floor": 2.5
+			}
+		},
+		"editor.wordHighlightTextBackground": {
+			"value": "hover",
+			"alpha": 0.5,
+			"hostsText": {
+				"fg": "base_fg",
+				"over": "editor.background",
+				"floor": 2.5
+			}
+		},
+		"editor.wordHighlightBorder": {
+			"value": "fn_on_bg",
+			"alpha": 0.3
+		},
+		"editor.wordHighlightStrongBorder": {
+			"value": "fn_on_bg",
+			"alpha": 0.45
+		},
+		"editor.wordHighlightTextBorder": {
+			"value": "fn_on_bg",
+			"alpha": 0.3
+		},
+		"editor.symbolHighlightBackground": {
+			"value": "hover",
+			"alpha": 0.8,
+			"hostsText": {
+				"fg": "base_fg",
+				"over": "editor.background",
+				"floor": 2.5
+			}
+		},
+		"editor.symbolHighlightBorder": {
+			"value": "fn_on_bg",
+			"alpha": 0.5
+		},
+		"editor.stackFrameHighlightBackground": {
+			"value": "stack_wash",
+			"hostsText": {
+				"fg": "base_fg",
+				"over": "editor.background",
+				"floor": 2.5
+			}
+		},
+		"editor.focusedStackFrameHighlightBackground": {
+			"value": "stack_wash",
+			"hostsText": {
+				"fg": "base_fg",
+				"over": "editor.background",
+				"floor": 2.5
+			}
+		},
+		"editor.linkedEditingBackground": {
+			"value": "hover",
+			"alpha": 0.6,
+			"hostsText": {
+				"fg": "base_fg",
+				"over": "editor.background",
+				"floor": 2.5
+			}
+		},
+		"editor.foldBackground": {
+			"value": "line",
+			"alpha": 0.3,
+			"hostsText": {
+				"fg": "base_fg",
+				"over": "editor.background",
+				"floor": 2.5
+			}
+		},
+		"editor.foldPlaceholderForeground": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "quiet"
+			}
+		},
+		"editor.inlineValuesBackground": {
+			"value": "inlay_bg",
+			"hostsText": {
+				"fg": "base_fg",
+				"over": "editor.background",
+				"floor": 3.0
+			}
+		},
+		"editor.inlineValuesForeground": {
+			"value": "gutter_fg",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "quiet"
+			}
+		},
+		"editor.border": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"editorCodeLens.foreground": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "quiet"
+			}
+		},
+		"editorRuler.foreground": {
+			"value": "guide_fg",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "texture"
+			}
+		},
+		"editorActiveLineNumber.foreground": {
+			"fg": "base_fg",
+			"bg": "editor.background",
+			"floor": "text"
+		},
+		"editorLineNumber.dimmedForeground": {
+			"value": "gutter_fg",
+			"alpha": 0.75,
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "quiet"
+			}
+		},
+		"editorCursor.background": {
+			"value": "bg",
+			"standalone": true
+		},
+		"editorBracketMatch.foreground": {
+			"value": "punct",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"editorBracketHighlight.unexpectedBracket.foreground": {
+			"value": "error_fg",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"editorUnicodeHighlight.border": {
+			"value": "warning_fg",
+			"alpha": 0.6
+		},
+		"editorUnicodeHighlight.background": {
+			"value": "warning_fg",
+			"alpha": 0.12,
+			"standalone": true
+		},
+		"editorUnnecessaryCode.border": {
+			"value": "fn_on_bg",
+			"alpha": 0.35
+		},
+		"editorUnnecessaryCode.opacity": [
+			{
+				"literal": "#000000",
+				"alpha": 0.66,
+				"standalone": true,
+				"polarity": "dark"
+			},
+			{
+				"literal": "#000000",
+				"alpha": 0.47,
+				"standalone": true,
+				"polarity": "light"
+			}
+		],
+		"editorWordWrapIndicator.foreground": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "quiet"
+			}
+		},
+		"editorMarkerNavigation.background": {
+			"value": "chrome",
+			"standalone": true
+		},
+		"editorMarkerNavigationError.background": {
+			"value": "error_fg",
+			"standalone": true
+		},
+		"editorMarkerNavigationWarning.background": {
+			"value": "warning_fg",
+			"standalone": true
+		},
+		"editorMarkerNavigationInfo.background": {
+			"value": "info_fg",
+			"standalone": true
+		},
+		"editorMarkerNavigationError.headerBackground": {
+			"value": "err_wash",
+			"hostsText": {
+				"fg": "base_fg",
+				"over": "editor.background",
+				"floor": 4.5
+			}
+		},
+		"editorMarkerNavigationWarning.headerBackground": {
+			"value": "warn_wash",
+			"hostsText": {
+				"fg": "base_fg",
+				"over": "editor.background",
+				"floor": 4.5
+			}
+		},
+		"editorMarkerNavigationInfo.headerBackground": {
+			"value": "info_wash",
+			"hostsText": {
+				"fg": "base_fg",
+				"over": "editor.background",
+				"floor": 4.5
+			}
+		},
+		"editorHoverWidget.highlightForeground": {
+			"value": "highlight",
+			"check": {
+				"vs": ["editorHoverWidget.background"],
+				"floor": "nont"
+			}
+		},
+		"editorSuggestWidget.border": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["editorSuggestWidget.background"],
+				"floor": "nont"
+			}
+		},
+		"editorSuggestWidget.focusOutline": {
+			"value": "chrome_accent",
+			"check": {
+				"vs": ["editorSuggestWidget.background"],
+				"floor": "nont"
+			}
+		},
+		"editorSuggestWidget.selectedIconForeground": {
+			"fg": "menu_fg",
+			"bg": "editorSuggestWidget.selectedBackground",
+			"floor": "text"
+		},
+		"editorSuggestWidgetStatus.foreground": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["editorSuggestWidget.background"],
+				"floor": "quiet"
+			}
+		},
+		"editorBracketPairGuide.background1": {
+			"value": "guide_fg",
+			"alpha": 0.6,
+			"standalone": true
+		},
+		"editorBracketPairGuide.activeBackground1": {
+			"value": "punct",
+			"alpha": 0.8,
+			"standalone": true
+		},
+		"editorBracketPairGuide.background2": {
+			"value": "guide_fg",
+			"alpha": 0.6,
+			"standalone": true
+		},
+		"editorBracketPairGuide.activeBackground2": {
+			"value": "punct",
+			"alpha": 0.8,
+			"standalone": true
+		},
+		"editorIndentGuide.background2": {
+			"value": "guide_fg",
+			"alpha": 0.8,
+			"standalone": true
+		},
+		"editorIndentGuide.activeBackground2": {
+			"value": "punct",
+			"alpha": 0.8,
+			"standalone": true
+		},
+		"editorBracketPairGuide.background3": {
+			"value": "guide_fg",
+			"alpha": 0.6,
+			"standalone": true
+		},
+		"editorBracketPairGuide.activeBackground3": {
+			"value": "punct",
+			"alpha": 0.8,
+			"standalone": true
+		},
+		"editorIndentGuide.background3": {
+			"value": "guide_fg",
+			"alpha": 0.8,
+			"standalone": true
+		},
+		"editorIndentGuide.activeBackground3": {
+			"value": "punct",
+			"alpha": 0.8,
+			"standalone": true
+		},
+		"editorBracketPairGuide.background4": {
+			"value": "guide_fg",
+			"alpha": 0.6,
+			"standalone": true
+		},
+		"editorBracketPairGuide.activeBackground4": {
+			"value": "punct",
+			"alpha": 0.8,
+			"standalone": true
+		},
+		"editorIndentGuide.background4": {
+			"value": "guide_fg",
+			"alpha": 0.8,
+			"standalone": true
+		},
+		"editorIndentGuide.activeBackground4": {
+			"value": "punct",
+			"alpha": 0.8,
+			"standalone": true
+		},
+		"editorBracketPairGuide.background5": {
+			"value": "guide_fg",
+			"alpha": 0.6,
+			"standalone": true
+		},
+		"editorBracketPairGuide.activeBackground5": {
+			"value": "punct",
+			"alpha": 0.8,
+			"standalone": true
+		},
+		"editorIndentGuide.background5": {
+			"value": "guide_fg",
+			"alpha": 0.8,
+			"standalone": true
+		},
+		"editorIndentGuide.activeBackground5": {
+			"value": "punct",
+			"alpha": 0.8,
+			"standalone": true
+		},
+		"editorBracketPairGuide.background6": {
+			"value": "guide_fg",
+			"alpha": 0.6,
+			"standalone": true
+		},
+		"editorBracketPairGuide.activeBackground6": {
+			"value": "punct",
+			"alpha": 0.8,
+			"standalone": true
+		},
+		"editorIndentGuide.background6": {
+			"value": "guide_fg",
+			"alpha": 0.8,
+			"standalone": true
+		},
+		"editorIndentGuide.activeBackground6": {
+			"value": "punct",
+			"alpha": 0.8,
+			"standalone": true
+		},
+		"minimapGutter.addedBackground": {
+			"value": "git_added",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			},
+			"standalone": true
+		},
+		"minimapGutter.deletedBackground": {
+			"value": "git_deleted",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			},
+			"standalone": true
+		},
+		"minimapGutter.modifiedBackground": {
+			"value": "git_modified",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			},
+			"standalone": true
+		},
+		"minimap.chatEditHighlight": {
+			"value": "hover",
+			"alpha": 0.7,
+			"standalone": true
+		},
+		"sideBar.border": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["sideBar.background"],
+				"floor": "nont"
+			}
+		},
+		"sideBar.dropBackground": {
+			"value": "chrome_accent",
+			"alpha": 0.15,
+			"standalone": true
+		},
+		"sideBarTitle.background": {
+			"value": "chrome",
+			"standalone": true
+		},
+		"sideBarTitle.foreground": {
+			"fg": "menu_fg",
+			"bg": "sideBarTitle.background",
+			"floor": "text"
+		},
+		"sideBarTitle.border": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["sideBarTitle.background"],
+				"floor": "nont"
+			}
+		},
+		"sideBarSectionHeader.border": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["sideBarSectionHeader.background"],
+				"floor": "nont"
+			}
+		},
+		"sideBarStickyScroll.background": {
+			"value": "chrome",
+			"standalone": true
+		},
+		"sideBarStickyScroll.border": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["sideBarStickyScroll.background"],
+				"floor": "nont"
+			}
+		},
+		"sideBarStickyScroll.shadow": [
+			{
+				"literal": "#000000",
+				"alpha": 0.36,
+				"standalone": true,
+				"polarity": "dark"
+			},
+			{
+				"literal": "#000000",
+				"alpha": 0.2,
+				"standalone": true,
+				"polarity": "light"
+			}
+		],
+		"sideBarActivityBarTop.border": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["activityBar.background"],
+				"floor": "nont"
+			}
+		},
+		"activityBar.border": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["activityBar.background"],
+				"floor": "nont"
+			}
+		},
+		"activityBar.activeBackground": {
+			"value": "active",
+			"standalone": true
+		},
+		"activityBar.activeBorder": {
+			"value": "chrome_accent",
+			"check": {
+				"vs": ["activityBar.background"],
+				"floor": "nont"
+			}
+		},
+		"activityBar.activeFocusBorder": {
+			"value": "chrome_accent",
+			"alpha": 0.6
+		},
+		"activityBar.dropBorder": {
+			"value": "chrome_accent",
+			"alpha": 0.8
+		},
+		"activityBarTop.background": {
+			"value": "chrome",
+			"standalone": true
+		},
+		"activityBarTop.foreground": {
+			"fg": "menu_fg",
+			"bg": "activityBarTop.background",
+			"floor": "text"
+		},
+		"activityBarTop.inactiveForeground": {
+			"fg": "inactive_fg",
+			"bg": "activityBarTop.background",
+			"floor": "quiet"
+		},
+		"activityBarTop.activeBackground": {
+			"value": "active",
+			"standalone": true
+		},
+		"activityBarTop.activeBorder": {
+			"value": "chrome_accent",
+			"check": {
+				"vs": ["activityBarTop.background"],
+				"floor": "nont"
+			}
+		},
+		"activityBarTop.dropBorder": {
+			"value": "chrome_accent",
+			"alpha": 0.8
+		},
+		"titleBar.border": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["titleBar.activeBackground"],
+				"floor": "nont"
+			}
+		},
+		"window.activeBorder": {
+			"value": "inactive_fg",
+			"alpha": 0.8
+		},
+		"window.inactiveBorder": {
+			"value": "inactive_fg",
+			"alpha": 0.4
+		},
+		"statusBar.border": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["statusBar.background"],
+				"floor": "nont"
+			}
+		},
+		"statusBar.inactiveBackground": {
+			"value": "chrome",
+			"standalone": true
+		},
+		"statusBar.focusBorder": {
+			"value": "chrome_accent",
+			"check": {
+				"vs": ["statusBar.background"],
+				"floor": "nont"
+			}
+		},
+		"statusBar.noFolderBorder": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["statusBar.noFolderBackground"],
+				"floor": "nont"
+			}
+		},
+		"statusBar.debuggingBackground": {
+			"value": "warning_fg",
+			"standalone": true
+		},
+		"statusBar.debuggingForeground": {
+			"fg": "bg",
+			"bg": "statusBar.debuggingBackground",
+			"floor": "text"
+		},
+		"statusBar.debuggingBorder": {
+			"value": "warning_fg",
+			"alpha": 0.8,
+			"check": {
+				"vs": ["statusBar.background"],
+				"floor": "nont"
+			}
+		},
+		"statusBarItem.hoverBackground": {
+			"value": "hover",
+			"standalone": true
+		},
+		"statusBarItem.hoverForeground": {
+			"fg": "menu_fg",
+			"bg": "statusBarItem.hoverBackground",
+			"floor": "text"
+		},
+		"statusBarItem.activeBackground": {
+			"value": "active",
+			"standalone": true
+		},
+		"statusBarItem.compactHoverBackground": {
+			"value": "hover",
+			"standalone": true
+		},
+		"statusBarItem.focusBorder": {
+			"value": "chrome_accent",
+			"check": {
+				"vs": ["statusBar.background"],
+				"floor": "nont"
+			}
+		},
+		"statusBarItem.errorBackground": {
+			"value": "error_fg",
+			"standalone": true
+		},
+		"statusBarItem.errorForeground": {
+			"fg": "bg",
+			"bg": "statusBarItem.errorBackground",
+			"floor": "text"
+		},
+		"statusBarItem.errorHoverBackground": {
+			"value": "error_fg",
+			"alpha": 0.85,
+			"standalone": true
+		},
+		"statusBarItem.errorHoverForeground": {
+			"fg": "bg",
+			"bg": "statusBarItem.errorHoverBackground",
+			"floor": "text"
+		},
+		"statusBarItem.warningBackground": {
+			"value": "warning_fg",
+			"standalone": true
+		},
+		"statusBarItem.warningForeground": {
+			"fg": "bg",
+			"bg": "statusBarItem.warningBackground",
+			"floor": "text"
+		},
+		"statusBarItem.warningHoverBackground": {
+			"value": "warning_fg",
+			"alpha": 0.85,
+			"standalone": true
+		},
+		"statusBarItem.warningHoverForeground": {
+			"fg": "bg",
+			"bg": "statusBarItem.warningHoverBackground",
+			"floor": "text"
+		},
+		"statusBarItem.offlineBackground": {
+			"value": "error_fg",
+			"standalone": true
+		},
+		"statusBarItem.offlineForeground": {
+			"fg": "bg",
+			"bg": "statusBarItem.offlineBackground",
+			"floor": "text"
+		},
+		"statusBarItem.offlineHoverBackground": {
+			"value": "error_fg",
+			"alpha": 0.85,
+			"standalone": true
+		},
+		"statusBarItem.offlineHoverForeground": {
+			"fg": "bg",
+			"bg": "statusBarItem.offlineHoverBackground",
+			"floor": "text"
+		},
+		"statusBarItem.prominentBackground": {
+			"value": "type",
+			"standalone": true
+		},
+		"statusBarItem.prominentForeground": {
+			"fg": "bg",
+			"bg": "statusBarItem.prominentBackground",
+			"floor": "text"
+		},
+		"statusBarItem.prominentHoverBackground": {
+			"value": "button_hover",
+			"standalone": true
+		},
+		"statusBarItem.prominentHoverForeground": {
+			"fg": "bg",
+			"bg": "statusBarItem.prominentHoverBackground",
+			"floor": "text"
+		},
+		"statusBarItem.remoteHoverBackground": {
+			"value": "hover",
+			"standalone": true
+		},
+		"statusBarItem.remoteHoverForeground": {
+			"fg": "menu_fg",
+			"bg": "statusBarItem.remoteHoverBackground",
+			"floor": "text"
+		},
+		"editorGroup.border": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"editorGroup.dropBackground": {
+			"value": "chrome_accent",
+			"alpha": 0.15,
+			"standalone": true
+		},
+		"editorGroup.emptyBackground": {
+			"value": "chrome",
+			"standalone": true
+		},
+		"editorGroup.focusedEmptyBorder": {
+			"value": "chrome_accent",
+			"alpha": 0.6
+		},
+		"editorGroup.dropIntoPromptBackground": {
+			"value": "hover",
+			"standalone": true
+		},
+		"editorGroup.dropIntoPromptBorder": {
+			"value": "chrome_accent",
+			"alpha": 0.6
+		},
+		"editorGroup.dropIntoPromptForeground": {
+			"fg": "menu_fg",
+			"bg": "editorGroup.dropIntoPromptBackground",
+			"floor": "text"
+		},
+		"editorGroupHeader.tabsBorder": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["editorGroupHeader.tabsBackground"],
+				"floor": "nont"
+			}
+		},
+		"editorGroupHeader.border": {
+			"value": "inactive_fg",
+			"alpha": 0.8
+		},
+		"editorGroupHeader.noTabsBackground": {
+			"value": "chrome",
+			"standalone": true
+		},
+		"editorGroupHeader.connectedTabsBackground": {
+			"value": "bg",
+			"standalone": true
+		},
+		"panelTitle.activeForeground": {
+			"fg": "menu_fg",
+			"bg": "editor.background",
+			"floor": "text"
+		},
+		"panelTitle.inactiveForeground": {
+			"fg": "inactive_fg",
+			"bg": "editor.background",
+			"floor": "quiet"
+		},
+		"panelTitle.border": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["panel.background"],
+				"floor": "nont"
+			}
+		},
+		"panelSection.border": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["panel.background"],
+				"floor": "nont"
+			}
+		},
+		"panelSection.dropBackground": {
+			"value": "chrome_accent",
+			"alpha": 0.15,
+			"standalone": true
+		},
+		"panelSectionHeader.background": {
+			"value": "chrome",
+			"standalone": true
+		},
+		"panelSectionHeader.foreground": {
+			"fg": "menu_fg",
+			"bg": "panelSectionHeader.background",
+			"floor": "text"
+		},
+		"panelSectionHeader.border": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["panelSectionHeader.background"],
+				"floor": "nont"
+			}
+		},
+		"panelStickyScroll.background": {
+			"value": "bg",
+			"standalone": true
+		},
+		"panelStickyScroll.border": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["panelStickyScroll.background"],
+				"floor": "nont"
+			}
+		},
+		"panelStickyScroll.shadow": [
+			{
+				"literal": "#000000",
+				"alpha": 0.36,
+				"standalone": true,
+				"polarity": "dark"
+			},
+			{
+				"literal": "#000000",
+				"alpha": 0.2,
+				"standalone": true,
+				"polarity": "light"
+			}
+		],
+		"panelInput.border": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["panel.background"],
+				"floor": "nont"
+			}
+		},
+		"panel.dropBorder": {
+			"value": "chrome_accent",
+			"alpha": 0.6
+		},
+		"outputView.background": {
+			"value": "bg",
+			"standalone": true
+		},
+		"outputViewStickyScroll.background": {
+			"value": "bg",
+			"standalone": true
+		},
+		"tab.hoverBackground": {
+			"value": "hover",
+			"standalone": true
+		},
+		"tab.hoverForeground": {
+			"fg": "menu_fg",
+			"bg": "tab.hoverBackground",
+			"floor": "text"
+		},
+		"tab.hoverBorder": {
+			"value": "chrome_accent",
+			"alpha": 0.5
+		},
+		"tab.selectedBackground": {
+			"value": "bg",
+			"standalone": true
+		},
+		"tab.selectedForeground": {
+			"fg": "menu_fg",
+			"bg": "tab.selectedBackground",
+			"floor": "text"
+		},
+		"tab.selectedBorderTop": {
+			"value": "chrome_accent",
+			"check": {
+				"vs": ["editorGroupHeader.tabsBackground"],
+				"floor": "nont"
+			}
+		},
+		"tab.activeBorder": {
+			"value": "chrome_accent",
+			"check": {
+				"vs": ["tab.activeBackground"],
+				"floor": "nont"
+			}
+		},
+		"tab.unfocusedActiveBackground": {
+			"value": "bg",
+			"standalone": true
+		},
+		"tab.unfocusedActiveForeground": {
+			"fg": "menu_fg",
+			"bg": "tab.unfocusedActiveBackground",
+			"floor": "text"
+		},
+		"tab.unfocusedActiveBorder": {
+			"value": "chrome_accent",
+			"alpha": 0.5
+		},
+		"tab.unfocusedActiveBorderTop": {
+			"value": "chrome_accent",
+			"alpha": 0.5
+		},
+		"tab.unfocusedHoverBackground": {
+			"value": "hover",
+			"standalone": true
+		},
+		"tab.unfocusedHoverForeground": {
+			"fg": "menu_fg",
+			"bg": "tab.unfocusedHoverBackground",
+			"floor": "text"
+		},
+		"tab.unfocusedHoverBorder": {
+			"value": "chrome_accent",
+			"alpha": 0.3
+		},
+		"tab.unfocusedInactiveBackground": {
+			"value": "chrome",
+			"standalone": true
+		},
+		"tab.activeModifiedBorder": {
+			"value": "git_modified",
+			"check": {
+				"vs": ["tab.activeBackground"],
+				"floor": "nont"
+			}
+		},
+		"tab.inactiveModifiedBorder": {
+			"value": "git_modified",
+			"check": {
+				"vs": ["tab.inactiveBackground"],
+				"floor": "nont"
+			}
+		},
+		"tab.unfocusedActiveModifiedBorder": {
+			"value": "git_modified",
+			"alpha": 0.5
+		},
+		"tab.unfocusedInactiveModifiedBorder": {
+			"value": "git_modified",
+			"alpha": 0.5
+		},
+		"tab.lastPinnedBorder": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["tab.inactiveBackground"],
+				"floor": "nont"
+			}
+		},
+		"tab.divider": {
+			"value": "inactive_fg",
+			"alpha": 0.6,
+			"check": {
+				"vs": ["tab.inactiveBackground"],
+				"floor": "nont"
+			}
+		},
+		"tab.dragAndDropBorder": {
+			"value": "chrome_accent",
+			"check": {
+				"vs": ["tab.inactiveBackground"],
+				"floor": "nont"
+			}
+		},
+		"menubar.selectionBackground": {
+			"value": "active",
+			"standalone": true
+		},
+		"menubar.selectionForeground": {
+			"fg": "menu_fg",
+			"bg": "menubar.selectionBackground",
+			"floor": "text"
+		},
+		"menubar.selectionBorder": {
+			"value": "chrome_accent",
+			"alpha": 0.6
+		},
+		"notifications.border": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["notifications.background"],
+				"floor": "nont"
+			}
+		},
+		"notificationCenter.border": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["notifications.background"],
+				"floor": "nont"
+			}
+		},
+		"notificationCenterHeader.background": {
+			"value": "chrome",
+			"standalone": true
+		},
+		"notificationCenterHeader.foreground": {
+			"fg": "menu_fg",
+			"bg": "notificationCenterHeader.background",
+			"floor": "text"
+		},
+		"notificationToast.border": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["notifications.background"],
+				"floor": "nont"
+			}
+		},
+		"notificationLink.foreground": {
+			"value": "highlight",
+			"check": {
+				"vs": ["notifications.background"],
+				"floor": "nont"
+			}
+		},
+		"notificationsErrorIcon.foreground": {
+			"value": "error_fg",
+			"check": {
+				"vs": ["notifications.background"],
+				"floor": "quiet"
+			}
+		},
+		"notificationsWarningIcon.foreground": {
+			"value": "warning_fg",
+			"check": {
+				"vs": ["notifications.background"],
+				"floor": "quiet"
+			}
+		},
+		"notificationsInfoIcon.foreground": {
+			"value": "info_fg",
+			"check": {
+				"vs": ["notifications.background"],
+				"floor": "quiet"
+			}
+		},
+		"commandCenter.background": {
+			"value": "chrome",
+			"standalone": true
+		},
+		"commandCenter.foreground": {
+			"fg": "menu_fg",
+			"bg": "commandCenter.background",
+			"floor": "text"
+		},
+		"commandCenter.activeBackground": {
+			"value": "active",
+			"standalone": true
+		},
+		"commandCenter.activeForeground": {
+			"fg": "menu_fg",
+			"bg": "commandCenter.activeBackground",
+			"floor": "text"
+		},
+		"commandCenter.inactiveForeground": {
+			"fg": "inactive_fg",
+			"bg": "commandCenter.background",
+			"floor": "quiet"
+		},
+		"commandCenter.border": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["commandCenter.background"],
+				"floor": "nont"
+			}
+		},
+		"commandCenter.activeBorder": {
+			"value": "chrome_accent",
+			"check": {
+				"vs": ["commandCenter.background"],
+				"floor": "nont"
+			}
+		},
+		"commandCenter.inactiveBorder": {
+			"value": "inactive_fg",
+			"alpha": 0.6,
+			"check": {
+				"vs": ["commandCenter.background"],
+				"floor": "nont"
+			}
+		},
+		"commandCenter.debuggingBackground": {
+			"value": "hover",
+			"standalone": true
+		},
+		"settings.headerForeground": {
+			"fg": "menu_fg",
+			"bg": "editor.background",
+			"floor": "text"
+		},
+		"settings.settingsHeaderHoverForeground": {
+			"value": "highlight",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"settings.headerBorder": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"settings.focusedRowBackground": {
+			"value": "hover",
+			"standalone": true
+		},
+		"settings.focusedRowBorder": {
+			"value": "chrome_accent",
+			"alpha": 0.5
+		},
+		"settings.rowHoverBackground": {
+			"value": "hover",
+			"standalone": true
+		},
+		"settings.checkboxBackground": {
+			"value": "sel",
+			"standalone": true
+		},
+		"settings.checkboxForeground": {
+			"fg": "base_fg",
+			"bg": "settings.checkboxBackground",
+			"floor": "text"
+		},
+		"settings.checkboxBorder": {
+			"value": "placeholder_fg",
+			"check": {
+				"vs": ["settings.checkboxBackground"],
+				"floor": "nont"
+			}
+		},
+		"settings.dropdownBackground": {
+			"value": "chrome",
+			"standalone": true
+		},
+		"settings.dropdownForeground": {
+			"fg": "menu_fg",
+			"bg": "settings.dropdownBackground",
+			"floor": "text"
+		},
+		"settings.dropdownBorder": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["settings.dropdownBackground"],
+				"floor": "nont"
+			}
+		},
+		"settings.dropdownListBorder": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["settings.dropdownBackground"],
+				"floor": "nont"
+			}
+		},
+		"settings.textInputBackground": {
+			"value": "bg",
+			"standalone": true
+		},
+		"settings.textInputForeground": {
+			"fg": "input_fg",
+			"bg": "settings.textInputBackground",
+			"floor": "text"
+		},
+		"settings.textInputBorder": {
+			"value": "gutter_fg",
+			"check": {
+				"vs": ["settings.textInputBackground"],
+				"floor": "nont"
+			}
+		},
+		"settings.numberInputBackground": {
+			"value": "bg",
+			"standalone": true
+		},
+		"settings.numberInputForeground": {
+			"fg": "input_fg",
+			"bg": "settings.numberInputBackground",
+			"floor": "text"
+		},
+		"settings.numberInputBorder": {
+			"value": "gutter_fg",
+			"check": {
+				"vs": ["settings.numberInputBackground"],
+				"floor": "nont"
+			}
+		},
+		"settings.modifiedItemIndicator": {
+			"value": "chrome_accent",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"settings.sashBorder": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"extensionButton.background": {
+			"value": "type",
+			"standalone": true
+		},
+		"extensionButton.foreground": {
+			"fg": "bg",
+			"bg": "extensionButton.background",
+			"floor": "text"
+		},
+		"extensionButton.hoverBackground": {
+			"value": "button_hover",
+			"standalone": true
+		},
+		"extensionButton.prominentBackground": {
+			"value": "type",
+			"standalone": true
+		},
+		"extensionButton.prominentForeground": {
+			"fg": "bg",
+			"bg": "extensionButton.prominentBackground",
+			"floor": "text"
+		},
+		"extensionButton.prominentHoverBackground": {
+			"value": "button_hover",
+			"standalone": true
+		},
+		"extensionButton.border": {
+			"value": "bg",
+			"alpha": 0,
+			"check": {
+				"vs": ["extensionButton.background"],
+				"floor": "nont"
+			}
+		},
+		"extensionButton.separator": {
+			"value": "bg",
+			"alpha": 0.35
+		},
+		"extensionIcon.preReleaseForeground": {
+			"value": "warning_fg",
+			"check": {
+				"vs": ["sideBar.background"],
+				"floor": "nont"
+			}
+		},
+		"extensionIcon.privateForeground": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["sideBar.background"],
+				"floor": "quiet"
+			}
+		},
+		"extensionIcon.sponsorForeground": {
+			"value": "highlight",
+			"check": {
+				"vs": ["sideBar.background"],
+				"floor": "nont"
+			}
+		},
+		"extensionIcon.starForeground": {
+			"value": "warning_fg",
+			"check": {
+				"vs": ["sideBar.background"],
+				"floor": "nont"
+			}
+		},
+		"extensionIcon.verifiedForeground": {
+			"value": "info_fg",
+			"check": {
+				"vs": ["sideBar.background"],
+				"floor": "nont"
+			}
+		},
+		"extensionBadge.remoteBackground": {
+			"value": "type",
+			"standalone": true
+		},
+		"extensionBadge.remoteForeground": {
+			"fg": "bg",
+			"bg": "extensionBadge.remoteBackground",
+			"floor": "text"
+		},
+		"keybindingTable.headerBackground": {
+			"value": "chrome",
+			"standalone": true
+		},
+		"keybindingTable.rowsBackground": {
+			"value": "bg",
+			"standalone": true
+		},
+		"surface.background": {
+			"value": "chrome",
+			"standalone": true
+		},
+		"surface.foreground": {
+			"fg": "menu_fg",
+			"bg": "surface.background",
+			"floor": "text"
+		},
+		"surface.border": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["surface.background"],
+				"floor": "nont"
+			}
+		},
+		"actionBar.toggledBackground": {
+			"value": "active",
+			"standalone": true
+		},
+		"editorPane.background": {
+			"value": "bg",
+			"standalone": true
+		},
+		"banner.background": {
+			"value": "hover",
+			"standalone": true
+		},
+		"banner.foreground": {
+			"fg": "menu_fg",
+			"bg": "banner.background",
+			"floor": "text"
+		},
+		"banner.iconForeground": {
+			"value": "highlight",
+			"check": {
+				"vs": ["banner.background"],
+				"floor": "nont"
+			}
+		},
+		"welcomePage.background": {
+			"value": "bg",
+			"standalone": true
+		},
+		"welcomePage.tileBackground": {
+			"value": "chrome",
+			"standalone": true
+		},
+		"welcomePage.tileBorder": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["welcomePage.tileBackground"],
+				"floor": "nont"
+			}
+		},
+		"welcomePage.tileHoverBackground": {
+			"value": "hover",
+			"standalone": true
+		},
+		"welcomePage.progress.background": {
+			"value": "chrome",
+			"standalone": true
+		},
+		"welcomePage.progress.foreground": {
+			"value": "type",
+			"check": {
+				"vs": ["welcomePage.progress.background"],
+				"floor": "nont"
+			}
+		},
+		"walkThrough.embeddedEditorBackground": {
+			"value": "line",
+			"standalone": true
+		},
+		"ports.iconRunningProcessForeground": {
+			"value": "git_added",
+			"check": {
+				"vs": ["sideBar.background"],
+				"floor": "nont"
+			}
+		},
+		"profiles.sashBorder": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["sideBar.background"],
+				"floor": "nont"
+			}
+		},
+		"simpleFindWidget.sashBorder": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["editorWidget.background"],
+				"floor": "nont"
+			}
+		},
+		"searchEditor.textInputBorder": {
+			"value": "gutter_fg",
+			"check": {
+				"vs": ["input.background"],
+				"floor": "nont"
+			}
+		},
+		"browser.border": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"commentsView.resolvedIcon": {
+			"value": "git_added",
+			"check": {
+				"vs": ["sideBar.background"],
+				"floor": "nont"
+			}
+		},
+		"commentsView.unresolvedIcon": {
+			"value": "warning_fg",
+			"check": {
+				"vs": ["sideBar.background"],
+				"floor": "nont"
+			}
+		},
+		"mcpIcon.starForeground": {
+			"value": "highlight",
+			"check": {
+				"vs": ["sideBar.background"],
+				"floor": "nont"
+			}
+		},
+		"git.blame.editorDecorationForeground": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "quiet"
+			}
+		},
+		"interactive.activeCodeBorder": {
+			"value": "fn_on_bg",
+			"alpha": 0.6
+		},
+		"interactive.inactiveCodeBorder": {
+			"value": "fn_on_bg",
+			"alpha": 0.3
+		},
+		"editorMultiCursor.primary.background": {
+			"value": "type"
+		},
+		"editorMultiCursor.primary.foreground": {
+			"fg": "bg",
+			"bg": "editorMultiCursor.primary.background",
+			"floor": "text"
+		},
+		"editorMultiCursor.secondary.background": {
+			"value": "type",
+			"alpha": 0.5
+		},
+		"editorMultiCursor.secondary.foreground": {
+			"fg": "bg",
+			"bg": "editorMultiCursor.secondary.background",
+			"floor": "text"
+		},
+		"diffEditor.move.border": {
+			"value": "fn_on_bg",
+			"alpha": 0.5
+		},
+		"diffEditor.moveActive.border": {
+			"value": "fn_on_bg",
+			"alpha": 0.8
+		},
+		"diffEditor.unchangedRegionShadow": [
+			{
+				"literal": "#000000",
+				"alpha": 0.36,
+				"standalone": true,
+				"polarity": "dark"
+			},
+			{
+				"literal": "#000000",
+				"alpha": 0.2,
+				"standalone": true,
+				"polarity": "light"
+			}
+		],
+		"multiDiffEditor.background": {
+			"value": "bg",
+			"standalone": true
+		},
+		"multiDiffEditor.border": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["multiDiffEditor.background"],
+				"floor": "nont"
+			}
+		},
+		"multiDiffEditor.headerBackground": {
+			"value": "chrome",
+			"standalone": true
+		},
+		"mergeEditor.change.background": {
+			"value": "diff_inserted",
+			"hostsText": {
+				"fg": "base_fg",
+				"over": "editor.background",
+				"floor": 4.5
+			}
+		},
+		"mergeEditor.change.word.background": {
+			"value": "ansi_green",
+			"alpha": 0.3,
+			"standalone": true
+		},
+		"mergeEditor.changeBase.background": {
+			"value": "merge_common",
+			"hostsText": {
+				"fg": "base_fg",
+				"over": "editor.background",
+				"floor": 4.5
+			}
+		},
+		"mergeEditor.changeBase.word.background": {
+			"value": "line",
+			"alpha": 0.6,
+			"standalone": true
+		},
+		"mergeEditor.conflict.input1.background": {
+			"value": "merge_current",
+			"hostsText": {
+				"fg": "base_fg",
+				"over": "editor.background",
+				"floor": 4.5
+			}
+		},
+		"mergeEditor.conflict.input2.background": {
+			"value": "merge_incoming",
+			"hostsText": {
+				"fg": "base_fg",
+				"over": "editor.background",
+				"floor": 4.5
+			}
+		},
+		"mergeEditor.conflictingLines.background": {
+			"value": "warn_wash",
+			"standalone": true
+		},
+		"mergeEditor.conflict.handledFocused.border": {
+			"value": "chrome_accent",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"mergeEditor.conflict.handledUnfocused.border": {
+			"value": "inactive_fg",
+			"alpha": 0.6,
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"mergeEditor.conflict.unhandledFocused.border": {
+			"value": "warning_fg",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"mergeEditor.conflict.unhandledUnfocused.border": {
+			"value": "warning_fg",
+			"alpha": 0.6,
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"mergeEditor.conflict.handled.minimapOverViewRuler": {
+			"value": "git_added",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"mergeEditor.conflict.unhandled.minimapOverViewRuler": {
+			"value": "error_fg",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"debugIcon.breakpointForeground": {
+			"value": "error_fg",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"debugIcon.breakpointDisabledForeground": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"debugIcon.breakpointUnverifiedForeground": {
+			"value": "warning_fg",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"debugIcon.breakpointCurrentStackframeForeground": {
+			"value": "chrome_accent",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"debugIcon.breakpointStackframeForeground": {
+			"value": "chrome_accent",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"terminalSymbolIcon.aliasForeground": {
+			"value": "type_fg"
+		},
+		"terminalSymbolIcon.argumentForeground": {
+			"value": "base_fg"
+		},
+		"terminalSymbolIcon.branchForeground": {
+			"value": "git_renamed"
+		},
+		"terminalSymbolIcon.commitForeground": {
+			"value": "git_modified"
+		},
+		"terminalSymbolIcon.fileForeground": {
+			"value": "base_fg"
+		},
+		"terminalSymbolIcon.flagForeground": {
+			"value": "kw"
+		},
+		"terminalSymbolIcon.folderForeground": {
+			"value": "base_fg"
+		},
+		"terminalSymbolIcon.inlineSuggestionForeground": {
+			"value": "guide_fg"
+		},
+		"terminalSymbolIcon.methodForeground": {
+			"value": "fn"
+		},
+		"terminalSymbolIcon.optionForeground": {
+			"value": "kw"
+		},
+		"terminalSymbolIcon.optionValueForeground": {
+			"value": "literal"
+		},
+		"terminalSymbolIcon.pullRequestDoneForeground": {
+			"value": "git_added"
+		},
+		"terminalSymbolIcon.pullRequestForeground": {
+			"value": "git_renamed"
+		},
+		"terminalSymbolIcon.remoteForeground": {
+			"value": "info_fg"
+		},
+		"terminalSymbolIcon.stashForeground": {
+			"value": "git_conflict"
+		},
+		"terminalSymbolIcon.symbolTextForeground": {
+			"value": "base_fg"
+		},
+		"terminalSymbolIcon.symbolicLinkFileForeground": {
+			"value": "inactive_fg"
+		},
+		"terminalSymbolIcon.symbolicLinkFolderForeground": {
+			"value": "inactive_fg"
+		},
+		"terminalSymbolIcon.tagForeground": {
+			"value": "git_conflict"
+		},
+		"testing.message.error.badgeBackground": {
+			"value": "error_fg",
+			"standalone": true
+		},
+		"testing.message.error.badgeForeground": {
+			"fg": "bg",
+			"bg": "testing.message.error.badgeBackground",
+			"floor": "text"
+		},
+		"testing.message.error.badgeBorder": {
+			"value": "error_fg",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"testing.message.error.lineBackground": {
+			"value": "err_wash",
+			"standalone": true
+		},
+		"testing.message.info.decorationForeground": {
+			"value": "info_fg",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"testing.message.info.lineBackground": {
+			"value": "info_wash",
+			"standalone": true
+		},
+		"inlineEdit.gutterIndicator.background": {
+			"value": "chrome",
+			"standalone": true
+		},
+		"inlineEdit.gutterIndicator.primaryBackground": {
+			"value": "git_added",
+			"standalone": true
+		},
+		"inlineEdit.gutterIndicator.primaryForeground": {
+			"fg": "bg",
+			"bg": "inlineEdit.gutterIndicator.primaryBackground",
+			"floor": "text"
+		},
+		"inlineEdit.gutterIndicator.primaryBorder": {
+			"value": "git_added",
+			"check": {
+				"vs": ["inlineEdit.gutterIndicator.background"],
+				"floor": "nont"
+			}
+		},
+		"inlineEdit.gutterIndicator.secondaryBackground": {
+			"value": "git_modified",
+			"standalone": true
+		},
+		"inlineEdit.gutterIndicator.secondaryForeground": {
+			"fg": "bg",
+			"bg": "inlineEdit.gutterIndicator.secondaryBackground",
+			"floor": "text"
+		},
+		"inlineEdit.gutterIndicator.secondaryBorder": {
+			"value": "git_modified",
+			"check": {
+				"vs": ["inlineEdit.gutterIndicator.background"],
+				"floor": "nont"
+			}
+		},
+		"inlineEdit.gutterIndicator.successfulBackground": {
+			"value": "git_added",
+			"standalone": true
+		},
+		"inlineEdit.gutterIndicator.successfulForeground": {
+			"fg": "bg",
+			"bg": "inlineEdit.gutterIndicator.successfulBackground",
+			"floor": "text"
+		},
+		"inlineEdit.gutterIndicator.successfulBorder": {
+			"value": "git_added",
+			"check": {
+				"vs": ["inlineEdit.gutterIndicator.background"],
+				"floor": "nont"
+			}
+		},
+		"inlineEdit.modifiedBackground": {
+			"value": "diff_inserted",
+			"hostsText": {
+				"fg": "base_fg",
+				"over": "editor.background",
+				"floor": 4.5
+			}
+		},
+		"inlineEdit.modifiedBorder": {
+			"value": "git_added",
+			"alpha": 0.7
+		},
+		"inlineEdit.modifiedChangedLineBackground": {
+			"value": "ansi_green",
+			"alpha": 0.12,
+			"standalone": true
+		},
+		"inlineEdit.modifiedChangedTextBackground": {
+			"value": "ansi_green",
+			"alpha": 0.3,
+			"standalone": true
+		},
+		"inlineEdit.originalBackground": {
+			"value": "diff_removed",
+			"hostsText": {
+				"fg": "base_fg",
+				"over": "editor.background",
+				"floor": 4.5
+			}
+		},
+		"inlineEdit.originalBorder": {
+			"value": "git_deleted",
+			"alpha": 0.7
+		},
+		"inlineEdit.originalChangedLineBackground": {
+			"value": "ansi_red",
+			"alpha": 0.12,
+			"standalone": true
+		},
+		"inlineEdit.originalChangedTextBackground": {
+			"value": "ansi_red",
+			"alpha": 0.3,
+			"standalone": true
+		},
+		"inlineEdit.tabWillAcceptModifiedBorder": {
+			"value": "chrome_accent",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"inlineEdit.tabWillAcceptOriginalBorder": {
+			"value": "chrome_accent",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"inlineChat.background": {
+			"value": "chrome",
+			"hostsText": {
+				"fg": "menu_fg",
+				"over": "editor.background",
+				"floor": 4.5
+			}
+		},
+		"inlineChat.foreground": {
+			"fg": "menu_fg",
+			"bg": "inlineChat.background",
+			"floor": "text"
+		},
+		"inlineChat.border": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["inlineChat.background"],
+				"floor": "nont"
+			}
+		},
+		"inlineChat.shadow": [
+			{
+				"literal": "#000000",
+				"alpha": 0.36,
+				"standalone": true,
+				"polarity": "dark"
+			},
+			{
+				"literal": "#000000",
+				"alpha": 0.2,
+				"standalone": true,
+				"polarity": "light"
+			}
+		],
+		"inlineChatInput.background": {
+			"value": "bg",
+			"standalone": true
+		},
+		"inlineChatInput.border": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["inlineChatInput.background"],
+				"floor": "nont"
+			}
+		},
+		"inlineChatInput.focusBorder": {
+			"value": "chrome_accent",
+			"check": {
+				"vs": ["inlineChatInput.background"],
+				"floor": "nont"
+			}
+		},
+		"inlineChatInput.placeholderForeground": {
+			"fg": "gutter_fg",
+			"bg": "inlineChatInput.background",
+			"floor": "quiet"
+		},
+		"inlineChatDiff.inserted": {
+			"value": "ansi_green",
+			"alpha": 0.2,
+			"standalone": true
+		},
+		"inlineChatDiff.removed": {
+			"value": "ansi_red",
+			"alpha": 0.2,
+			"standalone": true
+		},
+		"notebook.cellBorderColor": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"notebook.cellEditorBackground": {
+			"value": "bg",
+			"standalone": true
+		},
+		"notebook.cellHoverBackground": {
+			"value": "hover",
+			"standalone": true
+		},
+		"notebook.cellInsertionIndicator": {
+			"value": "chrome_accent",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"notebook.cellStatusBarItemHoverBackground": {
+			"value": "hover",
+			"standalone": true
+		},
+		"notebook.cellToolbarSeparator": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"notebook.editorBackground": {
+			"value": "bg",
+			"standalone": true
+		},
+		"notebook.focusedCellBackground": {
+			"value": "line",
+			"standalone": true
+		},
+		"notebook.focusedCellBorder": {
+			"value": "chrome_accent",
+			"check": {
+				"vs": ["notebook.focusedCellBackground"],
+				"floor": "nont"
+			}
+		},
+		"notebook.focusedEditorBorder": {
+			"value": "chrome_accent",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"notebook.inactiveFocusedCellBorder": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"notebook.inactiveSelectedCellBorder": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"notebook.outputContainerBackgroundColor": {
+			"value": "chrome",
+			"standalone": true
+		},
+		"notebook.outputContainerBorderColor": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"notebook.selectedCellBackground": {
+			"value": "line",
+			"standalone": true
+		},
+		"notebook.selectedCellBorder": {
+			"value": "punct",
+			"check": {
+				"vs": ["notebook.selectedCellBackground"],
+				"floor": "nont"
+			}
+		},
+		"notebook.symbolHighlightBackground": {
+			"value": "hover",
+			"standalone": true
+		},
+		"chat.avatarBackground": {
+			"value": "type",
+			"standalone": true
+		},
+		"chat.avatarForeground": {
+			"fg": "bg",
+			"bg": "chat.avatarBackground",
+			"floor": "text"
+		},
+		"chat.checkpointSeparator": {
+			"value": "inactive_fg",
+			"alpha": 0.4
+		},
+		"chat.dictationActiveMicGlow": {
+			"value": "error_fg",
+			"alpha": 0.4
+		},
+		"chat.editedFileForeground": {
+			"value": "warning_fg",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"chat.findMatchBackground": {
+			"value": "find_match",
+			"hostsText": {
+				"fg": "base_fg",
+				"over": "editor.background",
+				"floor": 4.5
+			}
+		},
+		"chat.findMatchHighlightBackground": {
+			"value": "find_match_soft",
+			"hostsText": {
+				"fg": "base_fg",
+				"over": "editor.background",
+				"floor": 4.5
+			}
+		},
+		"chat.fusionBadgeGradientStart": {
+			"value": "fn"
+		},
+		"chat.fusionBadgeGradientEnd": {
+			"value": "type"
+		},
+		"chat.inputWorkingBorderColor1": {
+			"value": "chrome_accent",
+			"alpha": 0.4
+		},
+		"chat.inputWorkingBorderColor2": {
+			"value": "chrome_accent",
+			"alpha": 0.6
+		},
+		"chat.inputWorkingBorderColor3": {
+			"value": "chrome_accent",
+			"alpha": 0.8
+		},
+		"chat.linesAddedForeground": {
+			"value": "git_added",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"chat.linesRemovedForeground": {
+			"value": "git_deleted",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"chat.mcpCompatibilityWarningForeground": {
+			"value": "warning_fg",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"chat.requestBackground": {
+			"value": "chrome",
+			"hostsText": {
+				"fg": "menu_fg",
+				"over": "editor.background",
+				"floor": 4.5
+			}
+		},
+		"chat.requestBorder": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["chat.requestBackground"],
+				"floor": "nont"
+			}
+		},
+		"chat.requestBubbleBackground": {
+			"value": "hover",
+			"standalone": true
+		},
+		"chat.requestBubbleHoverBackground": {
+			"value": "active",
+			"standalone": true
+		},
+		"chat.requestCodeBorder": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["chat.requestBackground"],
+				"floor": "nont"
+			}
+		},
+		"chat.sessionStateIndicator.inProgressBorder": {
+			"value": "chrome_accent",
+			"check": {
+				"vs": ["chat.requestBackground"],
+				"floor": "nont"
+			}
+		},
+		"chat.sessionStateIndicator.needsInputBorder": {
+			"value": "info_fg",
+			"check": {
+				"vs": ["chat.requestBackground"],
+				"floor": "nont"
+			}
+		},
+		"chat.sessionStateIndicator.unvisitedBorder": {
+			"value": "warning_fg",
+			"check": {
+				"vs": ["chat.requestBackground"],
+				"floor": "nont"
+			}
+		},
+		"chat.slashCommandBackground": {
+			"value": "hover",
+			"standalone": true
+		},
+		"chat.slashCommandForeground": {
+			"fg": "highlight",
+			"bg": "chat.slashCommandBackground",
+			"floor": "text"
+		},
+		"chat.statusBackground": {
+			"value": "hover",
+			"standalone": true
+		},
+		"chat.thinkingShimmer": {
+			"value": "chrome_accent",
+			"alpha": 0.5
+		},
+		"chat.voiceGlowBaseColor": {
+			"value": "info_fg",
+			"alpha": 0.3
+		},
+		"chat.voiceListeningGlow": {
+			"value": "info_fg",
+			"alpha": 0.5
+		},
+		"chat.voiceSpeakingGlow": {
+			"value": "git_added",
+			"alpha": 0.5
+		},
+		"chat.workingProgressInsidersIconForeground": {
+			"value": "info_fg",
+			"check": {
+				"vs": ["chat.requestBackground"],
+				"floor": "nont"
+			}
+		},
+		"chat.workingProgressStableIconForeground": {
+			"value": "chrome_accent",
+			"check": {
+				"vs": ["chat.requestBackground"],
+				"floor": "nont"
+			}
+		},
+		"editorGhostText.background": {
+			"value": "line",
+			"alpha": 0.5,
+			"hostsText": {
+				"fg": "base_fg",
+				"over": "editor.background",
+				"floor": 4.5
+			}
+		},
+		"editorGhostText.border": {
+			"value": "inactive_fg",
+			"alpha": 0.4
+		},
+		"editorGhostText.foreground": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "quiet"
+			}
+		},
+		"editor.lineHighlightBorder": {
+			"value": "line",
+			"alpha": 0,
+			"standalone": true
+		},
+		"editorIndentGuide.background": {
+			"value": "guide_fg",
+			"alpha": 0.8,
+			"standalone": true
+		},
+		"editorIndentGuide.activeBackground": {
+			"value": "punct",
+			"alpha": 0.8,
+			"standalone": true
+		},
+		"editorCommentsWidget.rangeBackground": {
+			"value": "hover",
+			"alpha": 0.6,
+			"standalone": true
+		},
+		"editorCommentsWidget.rangeActiveBackground": {
+			"value": "hover",
+			"standalone": true
+		},
+		"editorCommentsWidget.rangeBorder": {
+			"value": "chrome_accent",
+			"alpha": 0.5
+		},
+		"editorCommentsWidget.replyInputBackground": {
+			"value": "bg",
+			"standalone": true
+		},
+		"editorCommentsWidget.resolvedBorder": {
+			"value": "git_added",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"editorCommentsWidget.unresolvedBorder": {
+			"value": "warning_fg",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"editorCommentsWidget.commentDraftForeground": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "quiet"
+			}
+		},
+		"markdownAlert.note.foreground": {
+			"value": "info_fg",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"markdownAlert.tip.foreground": {
+			"value": "git_added",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"markdownAlert.important.foreground": {
+			"value": "highlight",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"markdownAlert.warning.foreground": {
+			"value": "warning_fg",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"markdownAlert.caution.foreground": {
+			"value": "error_fg",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"scmGraph.foreground1": {
+			"value": "fn"
+		},
+		"scmGraph.foreground2": {
+			"value": "type_fg"
+		},
+		"scmGraph.foreground3": {
+			"value": "literal"
+		},
+		"scmGraph.foreground4": {
+			"value": "kw"
+		},
+		"scmGraph.foreground5": {
+			"value": "git_renamed"
+		},
+		"scmGraph.historyItemRefColor": {
+			"value": "fn"
+		},
+		"scmGraph.historyItemRemoteRefColor": {
+			"value": "type_fg"
+		},
+		"scmGraph.historyItemBaseRefColor": {
+			"value": "inactive_fg"
+		},
+		"scmGraph.historyItemHoverAdditionsForeground": {
+			"value": "git_added",
+			"check": {
+				"vs": ["sideBar.background"],
+				"floor": "nont"
+			}
+		},
+		"scmGraph.historyItemHoverDeletionsForeground": {
+			"value": "git_deleted",
+			"check": {
+				"vs": ["sideBar.background"],
+				"floor": "nont"
+			}
+		},
+		"scmGraph.historyItemHoverDefaultLabelBackground": {
+			"value": "hover",
+			"standalone": true
+		},
+		"scmGraph.historyItemHoverDefaultLabelForeground": {
+			"fg": "menu_fg",
+			"bg": "scmGraph.historyItemHoverDefaultLabelBackground",
+			"floor": "text"
+		},
+		"scmGraph.historyItemHoverLabelForeground": {
+			"fg": "menu_fg",
+			"bg": "scmGraph.historyItemHoverDefaultLabelBackground",
+			"floor": "text"
+		},
+		"terminalCommandDecoration.defaultBackground": {
+			"value": "inactive_fg",
+			"standalone": true
+		},
+		"terminalCommandDecoration.successBackground": {
+			"value": "git_added",
+			"standalone": true
+		},
+		"terminalCommandDecoration.errorBackground": {
+			"value": "git_deleted",
+			"standalone": true
+		},
+		"terminalCommandGuide.foreground": {
+			"value": "guide_fg",
+			"check": {
+				"vs": ["terminal.background"],
+				"floor": "texture"
+			}
+		},
+		"terminalOverviewRuler.border": {
+			"value": "guide_fg",
+			"check": {
+				"vs": ["terminal.background"],
+				"floor": "texture"
+			}
+		},
+		"terminalOverviewRuler.cursorForeground": {
+			"value": "git_added",
+			"check": {
+				"vs": ["terminal.background"],
+				"floor": "nont"
+			}
+		},
+		"terminalOverviewRuler.findMatchForeground": {
+			"value": "fn_on_bg",
+			"check": {
+				"vs": ["terminal.background"],
+				"floor": "nont"
+			}
+		},
+		"terminalStickyScroll.background": {
+			"value": "chrome",
+			"standalone": true
+		},
+		"terminalStickyScroll.border": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["terminalStickyScroll.background"],
+				"floor": "nont"
+			}
+		},
+		"terminalStickyScrollHover.background": {
+			"value": "hover",
+			"standalone": true
+		},
+		"terminalSymbolIcon.symbolText": {
+			"value": "base_fg"
+		},
+		"panelTitleBadge.background": {
+			"value": "type",
+			"standalone": true
+		},
+		"panelTitleBadge.foreground": {
+			"fg": "bg",
+			"bg": "panelTitleBadge.background",
+			"floor": "text"
+		},
+		"profileBadge.background": {
+			"value": "type",
+			"standalone": true
+		},
+		"profileBadge.foreground": {
+			"fg": "bg",
+			"bg": "profileBadge.background",
+			"floor": "text"
+		},
+		"notebookStatusSuccessIcon.foreground": {
+			"value": "git_added",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"notebookStatusErrorIcon.foreground": {
+			"value": "error_fg",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"notebookStatusRunningIcon.foreground": {
+			"value": "info_fg",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"notebookEditorOverviewRuler.runningCellForeground": {
+			"value": "info_fg",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"notebookScrollbarSlider.background": {
+			"value": "inactive_fg",
+			"alpha": 0.45,
+			"standalone": true
+		},
+		"notebookScrollbarSlider.hoverBackground": {
+			"value": "inactive_fg",
+			"alpha": 0.65,
+			"standalone": true
+		},
+		"notebookScrollbarSlider.activeBackground": {
+			"value": "inactive_fg",
+			"alpha": 0.85,
+			"standalone": true
+		},
+		"sideBySideEditor.horizontalBorder": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"sideBySideEditor.verticalBorder": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"walkthrough.stepTitle.foreground": {
+			"value": "type_fg",
+			"check": {
+				"vs": ["editor.background"],
+				"floor": "nont"
+			}
+		},
+		"peekViewEditor.matchHighlightBorder": {
+			"value": "fn_on_bg",
+			"alpha": 0.6
+		},
+		"peekViewEditorStickyScroll.background": {
+			"value": "chrome",
+			"standalone": true
+		},
+		"peekViewEditorStickyScrollGutter.background": {
+			"value": "chrome",
+			"standalone": true
+		},
+		"editorMinimap.inlineChatInserted": {
+			"value": "git_added",
+			"alpha": 0.6,
+			"standalone": true
+		},
+		"debugExceptionWidget.background": {
+			"value": "chrome",
+			"standalone": true
+		},
+		"debugExceptionWidget.border": {
+			"value": "inactive_fg",
+			"check": {
+				"vs": ["debugExceptionWidget.background"],
+				"floor": "nont"
 			}
 		}
 	}
