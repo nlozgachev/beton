@@ -1,0 +1,12 @@
+# Manifest keys allowed to assign a null-default Border/Outline id.
+# Each is a deliberate pre-existing signal, not a decorative rule:
+#   editorWidget.resizeBorder          drag affordance on resizable widgets
+#   list.focusAndSelectionOutline      keyboard focus ring on a selected row
+#   editor.snippetTabstopHighlightBorder  snippet tabstop boundary
+#   debugToolBar.border                debug toolbar edge
+#   list.inactiveFocusOutline          focus ring while the list is unfocused
+editorWidget.resizeBorder
+list.focusAndSelectionOutline
+editor.snippetTabstopHighlightBorder
+debugToolBar.border
+list.inactiveFocusOutline

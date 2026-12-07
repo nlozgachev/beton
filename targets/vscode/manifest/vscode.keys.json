@@ -1,5 +1,5 @@
 {
-	"_readme": "Per-key manifest for the vscode target. 'roles' declares every derived colour once: derivation kind, the role(s) it comes from, the surface(s) it must clear, and its floor. 'keys' declares every VS Code colour key once: the role it emits ('value', or 'fg' paired with the 'bg' key it sits on), an optional alpha, an optional 'check' gate for value-only keys (borders, accents), and 'standalone' for backgrounds that intentionally host no declared foreground. Floors are policy: text 4.5 (active text), quiet 3.0 (inactive labels, line numbers, placeholders, de-emphasised states), nont 3.0 (borders, accents, markers), texture 2.0 (guides, whitespace). palettes.json is the target-agnostic contract; this file is the vscode binding. POLICY: distinctiveness comes from colour changes (bands, washes, tints), never from HC-style border usage — contrastBorder/contrastActiveBorder are deliberately unassigned. The remaining unassigned upstream families are VS Code's experimental Agents window and modern* UI skin (agents*, modern*, activeSessionView, agentFeedback*), which are not part of the stable workbench and are left to the stock values; 'pnpm generate' prints the list on every run. OPACITY KEYS: keys whose value is an opacity multiplier rather than a palette colour (minimap.foregroundOpacity) are deliberately unassigned — theming them to a low-alpha value scales the whole minimap down and makes it disappear.",
+	"_readme": "Per-key manifest for the vscode target. 'roles' declares every derived colour once: derivation kind, the role(s) it comes from, the surface(s) it must clear, and its floor. 'keys' declares every VS Code colour key once: the role it emits ('value', or 'fg' paired with the 'bg' key it sits on), an optional alpha, an optional 'check' gate for value-only keys (borders, accents), and 'standalone' for backgrounds that intentionally host no declared foreground. Floors are policy: text 4.5 (active text), quiet 3.0 (inactive labels, line numbers, placeholders, de-emphasised states), nont 3.0 (borders, accents, markers), texture 2.0 (guides, whitespace). palettes.json is the target-agnostic contract; this file is the vscode binding. POLICY: distinctiveness comes from colour changes (bands, washes, tints), never from HC-style border usage — contrastBorder/contrastActiveBorder are deliberately unassigned. The remaining unassigned upstream families are VS Code's experimental Agents window and modern* UI skin (agents*, modern*, activeSessionView, agentFeedback*), which are not part of the stable workbench and are left to the stock values; 'pnpm generate' prints the list on every run. NULL-DEFAULT RULE: a key whose upstream default is null draws nothing at all, so assigning it creates the element rather than recolouring it. Assign such a key only when it carries a deliberate signal (a band or a wash); never to add a decorative border — the tabs use a background band plus the activeBorderTop stripe, and tab.activeBorder (the bottom rule that would cut the tab/editor seam) is deliberately unassigned. OPACITY KEYS: keys whose value is an opacity multiplier rather than a palette colour (minimap.foregroundOpacity) are deliberately unassigned — theming them to a low-alpha value scales the whole minimap down and makes it disappear.",
 	"floors": {
 		"text": 4.5,
 		"quiet": 3.0,
@@ -3586,13 +3586,6 @@
 			"value": "chrome",
 			"standalone": true
 		},
-		"sideBarStickyScroll.border": {
-			"value": "inactive_fg",
-			"check": {
-				"vs": ["sideBarStickyScroll.background"],
-				"floor": "nont"
-			}
-		},
 		"sideBarStickyScroll.shadow": [
 			{
 				"literal": "#000000",
@@ -3620,10 +3613,6 @@
 				"vs": ["activityBar.background"],
 				"floor": "nont"
 			}
-		},
-		"activityBar.activeBackground": {
-			"value": "active",
-			"standalone": true
 		},
 		"activityBar.activeBorder": {
 			"value": "chrome_accent",
@@ -3653,10 +3642,6 @@
 			"fg": "inactive_fg",
 			"bg": "activityBarTop.background",
 			"floor": "quiet"
-		},
-		"activityBarTop.activeBackground": {
-			"value": "active",
-			"standalone": true
 		},
 		"activityBarTop.activeBorder": {
 			"value": "chrome_accent",
@@ -3867,13 +3852,6 @@
 			"bg": "editorGroup.dropIntoPromptBackground",
 			"floor": "text"
 		},
-		"editorGroupHeader.tabsBorder": {
-			"value": "inactive_fg",
-			"check": {
-				"vs": ["editorGroupHeader.tabsBackground"],
-				"floor": "nont"
-			}
-		},
 		"editorGroupHeader.border": {
 			"value": "inactive_fg",
 			"alpha": 0.8
@@ -3935,13 +3913,6 @@
 			"value": "bg",
 			"standalone": true
 		},
-		"panelStickyScroll.border": {
-			"value": "inactive_fg",
-			"check": {
-				"vs": ["panelStickyScroll.background"],
-				"floor": "nont"
-			}
-		},
 		"panelStickyScroll.shadow": [
 			{
 				"literal": "#000000",
@@ -3984,10 +3955,6 @@
 			"bg": "tab.hoverBackground",
 			"floor": "text"
 		},
-		"tab.hoverBorder": {
-			"value": "chrome_accent",
-			"alpha": 0.5
-		},
 		"tab.selectedBackground": {
 			"value": "bg",
 			"standalone": true
@@ -4004,13 +3971,6 @@
 				"floor": "nont"
 			}
 		},
-		"tab.activeBorder": {
-			"value": "chrome_accent",
-			"check": {
-				"vs": ["tab.activeBackground"],
-				"floor": "nont"
-			}
-		},
 		"tab.unfocusedActiveBackground": {
 			"value": "bg",
 			"standalone": true
@@ -4019,10 +3979,6 @@
 			"fg": "menu_fg",
 			"bg": "tab.unfocusedActiveBackground",
 			"floor": "text"
-		},
-		"tab.unfocusedActiveBorder": {
-			"value": "chrome_accent",
-			"alpha": 0.5
 		},
 		"tab.unfocusedActiveBorderTop": {
 			"value": "chrome_accent",
@@ -4036,10 +3992,6 @@
 			"fg": "menu_fg",
 			"bg": "tab.unfocusedHoverBackground",
 			"floor": "text"
-		},
-		"tab.unfocusedHoverBorder": {
-			"value": "chrome_accent",
-			"alpha": 0.3
 		},
 		"tab.unfocusedInactiveBackground": {
 			"value": "chrome",
@@ -5077,13 +5029,6 @@
 			"value": "chrome",
 			"standalone": true
 		},
-		"notebook.outputContainerBorderColor": {
-			"value": "inactive_fg",
-			"check": {
-				"vs": ["editor.background"],
-				"floor": "nont"
-			}
-		},
 		"notebook.selectedCellBackground": {
 			"value": "line",
 			"standalone": true
@@ -5271,19 +5216,6 @@
 				"vs": ["chat.requestBackground"],
 				"floor": "nont"
 			}
-		},
-		"editorGhostText.background": {
-			"value": "line",
-			"alpha": 0.5,
-			"hostsText": {
-				"fg": "base_fg",
-				"over": "editor.background",
-				"floor": 4.5
-			}
-		},
-		"editorGhostText.border": {
-			"value": "inactive_fg",
-			"alpha": 0.4
 		},
 		"editorGhostText.foreground": {
 			"value": "inactive_fg",

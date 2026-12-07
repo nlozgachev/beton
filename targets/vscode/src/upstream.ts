@@ -32,6 +32,31 @@ export function loadUpstreamKeys(): string[] {
 		.filter(Boolean);
 }
 
+/**
+ * Ids whose upstream default is `null`. Assigning one of these creates the
+ * element rather than recolouring it: `tab.activeBorder` draws nothing until a
+ * theme gives it a colour. The verify suite uses this to stop decorative
+ * borders being added where the design signals with bands and tints.
+ */
+export function loadNullDefaultKeys(): Set<string> {
+	return new Set(
+		readFileSync(path.join(SCHEMA_DIR, "null-default-keys.txt"), "utf8")
+			.split("\n")
+			.map((s) => s.trim())
+			.filter(Boolean),
+	);
+}
+
+/** Manifest keys allowed to assign a null-default Border/Outline id. */
+export function loadNullDefaultAllowlist(): Set<string> {
+	return new Set(
+		readFileSync(path.join(SCHEMA_DIR, "null-default-allowlist.txt"), "utf8")
+			.split("\n")
+			.map((s) => s.trim())
+			.filter((s) => s !== "" && !s.startsWith("#")),
+	);
+}
+
 export function unassignedKeys(manifest: { keys: Record<string, unknown> }): string[] {
 	const declared = new Set(Object.keys(manifest.keys).filter((k) => !k.startsWith("_")));
 	return loadUpstreamKeys().filter((k) => !declared.has(k));

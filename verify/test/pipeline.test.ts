@@ -16,6 +16,8 @@ import {
 	assembleTheme,
 	emitColors,
 	loadKeyManifest,
+	loadNullDefaultAllowlist,
+	loadNullDefaultKeys,
 	semanticTokenColors,
 	tokenDoc,
 	validateTheme,
@@ -155,6 +157,26 @@ describe("solver properties", () => {
 				});
 			}
 		}
+	});
+
+	it("never adds a decorative border by assigning a null-default key", () => {
+		// A null upstream default means VS Code draws nothing: assigning the key
+		// creates the element. The design signals with background bands and the
+		// activeBorderTop stripe, so a Border/Outline id may only be assigned
+		// when it is a deliberate pre-existing signal (see the allowlist).
+		const nullDefaults = loadNullDefaultKeys();
+		const allowlist = loadNullDefaultAllowlist();
+		const offenders = Object.keys(manifest.keys).filter(
+			(key) => !key.startsWith("_") && nullDefaults.has(key) && /(border|outline)$/iu.test(key) && !allowlist.has(key),
+		);
+		expect(offenders, `null-default borders assigned: ${offenders.join(", ")}`).toEqual([]);
+	});
+
+	it("leaves opacity-multiplier keys to VS Code", () => {
+		// These are not colours: the alpha channel is a multiplier applied to
+		// everything the widget draws. Theming minimap.foregroundOpacity to a
+		// low-alpha value makes the whole minimap disappear.
+		expect(manifest.keys["minimap.foregroundOpacity"]).toBeUndefined();
 	});
 
 	it("preserves transparent colours and rejects malformed hex", () => {

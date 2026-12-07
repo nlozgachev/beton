@@ -1,5 +1,38 @@
 # Changelog
 
+## 1.1.1
+
+Twelve border keys are left to VS Code, settling which unassigned keys the theme
+takes. Key coverage goes from 939 to 927.
+
+The theme signals state with colour changes — background bands, tints, washes —
+and not with HC-style rules. 1.1.0 also themed the border keys that were still on
+VS Code's defaults. Some of those keys have a `null` upstream default, which means
+nothing is drawn until a theme gives them a colour: assigning one adds an element
+rather than recolouring an existing one. Those are now left unassigned, because a
+rule is not the signal this design wants.
+
+- The active tab has no rule along its bottom edge (`tab.activeBorder`,
+  `tab.unfocusedActiveBorder`). A line there separates the tab from the editor and
+  loses the seam that makes an active tab read as continuous with the surface
+  below it. The active tab is distinguished by three colour changes: a background
+  band, a text step, and the `activeBorderTop` stripe, which points up into the
+  strip where the eye already looks for it.
+- Also left unassigned: `tab.hoverBorder` and `tab.unfocusedHoverBorder` (hover
+  carries a background band), `editorGroupHeader.tabsBorder` (a rule across the
+  whole strip), `sideBarStickyScroll.border`, `panelStickyScroll.border`,
+  `editorGhostText.border`, `editorGhostText.background`,
+  `notebook.outputContainerBorderColor`, `activityBar.activeBackground`, and
+  `activityBarTop.activeBackground` (the active-state border already marks these;
+  a second fill would double the cue).
+
+- The rule is now enforced by the build. `targets/vscode/schema/null-default-keys.txt`
+  lists the registered keys whose upstream default is `null`. A test fails if the
+  manifest assigns a null-default `*Border`/`*Outline` key that is not on a short
+  allowlist of deliberate signals (resize handles, focus rings, snippet tabstops,
+  the debug toolbar edge), so the border policy holds without anyone remembering
+  it.
+
 ## 1.1.0
 
 Coverage and readability pass. No palette intent changed: the same twelve
