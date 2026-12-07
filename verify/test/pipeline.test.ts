@@ -15,6 +15,9 @@ import { resolvePackage, resolveTheme, type ThemeIR } from "@beton/ir";
 import {
 	assembleTheme,
 	emitColors,
+	loadAllowedKeys,
+	loadDeprecatedKeys,
+	loadTransparentKeys,
 	loadKeyManifest,
 	loadNullDefaultAllowlist,
 	loadNullDefaultKeys,
@@ -157,6 +160,45 @@ describe("solver properties", () => {
 				});
 			}
 		}
+	});
+
+	it("declares only ids VS Code actually registers", () => {
+		// An unregistered id is a guessed one (suffix, sibling analogy, or a key
+		// an earlier sweep found absent). VS Code logs "Property ... is not
+		// allowed" and silently ignores the colour.
+		const allowed = loadAllowedKeys();
+		const declared = Object.keys(manifest.keys).filter((key) => !key.startsWith("_"));
+		const unknown = declared.filter((key) => !allowed.has(key));
+		expect(unknown, `not registered upstream: ${unknown.join(", ")}`).toEqual([]);
+	});
+
+	it("never emits a deprecated id", () => {
+		// Deprecated ids log "This color is no longer used"; every one has a live
+		// replacement that is already themed.
+		const deprecated = loadDeprecatedKeys();
+		const dead = Object.keys(manifest.keys).filter((key) => deprecated.has(key));
+		expect(dead, `deprecated ids assigned: ${dead.join(", ")}`).toEqual([]);
+	});
+
+	it("emits an alpha channel on every needsTransparency key", () => {
+		// VS Code's schema rejects an opaque value on these ids with
+		// "This color must be transparent or it will obscure content": they are
+		// drawn over code or over another surface.
+		const transparentKeys = loadTransparentKeys();
+		const alphaPattern = /^#[\da-f]{6}(?![fF]{2})[\da-fA-F]{2}$/iu;
+		const offenders: string[] = [];
+		for (const pkgName of ["beton", "beton-brut"]) {
+			for (const ir of resolvePackage(loadPackageDesign(pkgName), manifest).themes) {
+				const colors = emitColors(ir, manifest);
+				for (const key of transparentKeys) {
+					const value = colors[key];
+					if (value !== undefined && !alphaPattern.test(value)) {
+						offenders.push(`${ir.id}.${key}=${value}`);
+					}
+				}
+			}
+		}
+		expect(offenders, `opaque on transparency-required keys: ${offenders.join(", ")}`).toEqual([]);
 	});
 
 	it("never adds a decorative border by assigning a null-default key", () => {

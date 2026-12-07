@@ -1,0 +1,11 @@
+chat.inputWorkingBorderColor2
+chat.inputWorkingBorderColor3
+chat.voiceSpeakingGlow
+editorActiveLineNumber.foreground
+editorIndentGuide.activeBackground
+editorIndentGuide.background
+modernActivityBar.activeBackground
+modernActivityBar.activeForeground
+modernActivityBar.hoverBackground
+modernActivityBar.hoverForeground
+quickInput.list.focusBackground

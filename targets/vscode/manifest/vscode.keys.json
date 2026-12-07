@@ -1,5 +1,5 @@
 {
-	"_readme": "Per-key manifest for the vscode target. 'roles' declares every derived colour once: derivation kind, the role(s) it comes from, the surface(s) it must clear, and its floor. 'keys' declares every VS Code colour key once: the role it emits ('value', or 'fg' paired with the 'bg' key it sits on), an optional alpha, an optional 'check' gate for value-only keys (borders, accents), and 'standalone' for backgrounds that intentionally host no declared foreground. Floors are policy: text 4.5 (active text), quiet 3.0 (inactive labels, line numbers, placeholders, de-emphasised states), nont 3.0 (borders, accents, markers), texture 2.0 (guides, whitespace). palettes.json is the target-agnostic contract; this file is the vscode binding. POLICY: distinctiveness comes from colour changes (bands, washes, tints), never from HC-style border usage — contrastBorder/contrastActiveBorder are deliberately unassigned. The remaining unassigned upstream families are VS Code's experimental Agents window and modern* UI skin (agents*, modern*, activeSessionView, agentFeedback*), which are not part of the stable workbench and are left to the stock values; 'pnpm generate' prints the list on every run. NULL-DEFAULT RULE: a key whose upstream default is null draws nothing at all, so assigning it creates the element rather than recolouring it. Assign such a key only when it carries a deliberate signal (a band or a wash); never to add a decorative border — the tabs use a background band plus the activeBorderTop stripe, and tab.activeBorder (the bottom rule that would cut the tab/editor seam) is deliberately unassigned. OPACITY KEYS: keys whose value is an opacity multiplier rather than a palette colour (minimap.foregroundOpacity) are deliberately unassigned — theming them to a low-alpha value scales the whole minimap down and makes it disappear.",
+	"_readme": "Per-key manifest for the vscode target. 'roles' declares every derived colour once: derivation kind, the role(s) it comes from, the surface(s) it must clear, and its floor. 'keys' declares every VS Code colour key once: the role it emits ('value', or 'fg' paired with the 'bg' key it sits on), an optional alpha, an optional 'check' gate for value-only keys (borders, accents), and 'standalone' for backgrounds that intentionally host no declared foreground. Floors are policy: text 4.5 (active text), quiet 3.0 (inactive labels, line numbers, placeholders, de-emphasised states), nont 3.0 (borders, accents, markers), texture 2.0 (guides, whitespace). palettes.json is the target-agnostic contract; this file is the vscode binding. POLICY: distinctiveness comes from colour changes (bands, washes, tints), never from HC-style border usage — contrastBorder/contrastActiveBorder are deliberately unassigned. The remaining unassigned upstream families are VS Code's experimental Agents window and modern* UI skin (agents*, modern*, activeSessionView, agentFeedback*), which are not part of the stable workbench and are left to the stock values; 'pnpm generate' prints the list on every run. NULL-DEFAULT RULE: a key whose upstream default is null draws nothing at all, so assigning it creates the element rather than recolouring it. Assign such a key only when it carries a deliberate signal (a band or a wash); never to add a decorative border — the tabs use a background band plus the activeBorderTop stripe, and tab.activeBorder (the bottom rule that would cut the tab/editor seam) is deliberately unassigned. DEPRECATION DETECTION: a deprecated id is any registerColor whose fifth argument exists, regardless of how its message is worded — the localize keys read '.deprecated', 'deprecation', 'deprecated<Name>', or '<Name>Deprecated'. Match the argument, not a keyword, or ids like quickInput.list.focusBackground slip through. REGISTERED-ONLY RULE: every id here must exist in VS Code's own registration (registerColor in src/vs, plus extension-contributed colours). A guessed id — by suffix, by analogy with a sibling, or by re-adding a key an earlier sweep found absent — makes VS Code log 'Property ... is not allowed'. Deprecated ids (those whose registration carries a deprecation message) are never emitted: they log 'This color is no longer used' and the live replacement is already themed. schema/allowed-keys.txt and schema/deprecated-keys.txt carry both lists and verify/test/pipeline.test.ts enforces them. OPACITY KEYS: keys whose value is an opacity multiplier rather than a palette colour (minimap.foregroundOpacity) are deliberately unassigned — theming them to a low-alpha value scales the whole minimap down and makes it disappear.",
 	"floors": {
 		"text": 4.5,
 		"quiet": 3.0,
@@ -947,7 +947,7 @@
 		},
 		"editor.inactiveSelectionBackground": {
 			"value": "sel",
-			"standalone": true,
+			"alpha": 0.6,
 			"hostsText": {
 				"fg": "base_fg",
 				"over": "editor.background",
@@ -956,6 +956,7 @@
 		},
 		"editor.selectionHighlightBackground": {
 			"value": "hover",
+			"alpha": 0.7,
 			"hostsText": {
 				"fg": "base_fg",
 				"over": "editor.background",
@@ -964,6 +965,7 @@
 		},
 		"editor.wordHighlightBackground": {
 			"value": "hover",
+			"alpha": 0.7,
 			"hostsText": {
 				"fg": "base_fg",
 				"over": "editor.background",
@@ -1062,13 +1064,7 @@
 		},
 		"editorOverviewRuler.findMatchForeground": {
 			"value": "cursor_accent",
-			"check": {
-				"vs": ["editor.background"],
-				"floor": "nont"
-			}
-		},
-		"editorOverviewRuler.findMatchHighlightForeground": {
-			"value": "cursor_accent",
+			"alpha": 0.8,
 			"check": {
 				"vs": ["editor.background"],
 				"floor": "nont"
@@ -1385,6 +1381,7 @@
 		},
 		"editor.hoverHighlightBackground": {
 			"value": "hover",
+			"alpha": 0.7,
 			"hostsText": {
 				"fg": "base_fg",
 				"over": "editor.background",
@@ -1741,6 +1738,7 @@
 		},
 		"editor.findRangeHighlightBackground": {
 			"value": "line",
+			"alpha": 0.6,
 			"hostsText": {
 				"fg": "base_fg",
 				"over": "editor.background",
@@ -2591,7 +2589,8 @@
 		"editor.findMatchHighlightForeground": {
 			"fg": "base_fg",
 			"bg": "editor.background",
-			"floor": "text"
+			"floor": "text",
+			"alpha": 0.85
 		},
 		"editor.findMatchHighlightBorder": {
 			"value": "fn_on_bg",
@@ -2638,10 +2637,6 @@
 		"list.inactiveFocusOutline": {
 			"literal": "#000000",
 			"alpha": 0
-		},
-		"quickInput.list.focusBackground": {
-			"value": "active",
-			"standalone": true
 		},
 		"strongForeground": {
 			"fg": "menu_fg",
@@ -2921,7 +2916,7 @@
 			"alpha": 0.6,
 			"check": {
 				"vs": ["editor.background"],
-				"floor": "texture"
+				"floor": "nont"
 			}
 		},
 		"editorOverviewRuler.wordHighlightForeground": {
@@ -3072,8 +3067,12 @@
 		},
 		"terminal.dropBackground": {
 			"value": "chrome_accent",
-			"alpha": 0.15,
-			"standalone": true
+			"alpha": 0.08,
+			"hostsText": {
+				"fg": "base_fg",
+				"over": "terminal.background",
+				"floor": 4.5
+			}
 		},
 		"terminal.findMatchBackground": {
 			"value": "find_match",
@@ -3269,11 +3268,6 @@
 				"vs": ["editor.background"],
 				"floor": "texture"
 			}
-		},
-		"editorActiveLineNumber.foreground": {
-			"fg": "base_fg",
-			"bg": "editor.background",
-			"floor": "text"
 		},
 		"editorLineNumber.dimmedForeground": {
 			"value": "gutter_fg",
@@ -4159,7 +4153,12 @@
 		},
 		"commandCenter.debuggingBackground": {
 			"value": "hover",
-			"standalone": true
+			"alpha": 0.6,
+			"hostsText": {
+				"fg": "menu_fg",
+				"over": "commandCenter.background",
+				"floor": 4.5
+			}
 		},
 		"settings.headerForeground": {
 			"fg": "menu_fg",
@@ -4736,9 +4735,6 @@
 		"terminalSymbolIcon.stashForeground": {
 			"value": "git_conflict"
 		},
-		"terminalSymbolIcon.symbolTextForeground": {
-			"value": "base_fg"
-		},
 		"terminalSymbolIcon.symbolicLinkFileForeground": {
 			"value": "inactive_fg"
 		},
@@ -4833,6 +4829,7 @@
 		},
 		"inlineEdit.modifiedBackground": {
 			"value": "diff_inserted",
+			"alpha": 0.8,
 			"hostsText": {
 				"fg": "base_fg",
 				"over": "editor.background",
@@ -4855,6 +4852,7 @@
 		},
 		"inlineEdit.originalBackground": {
 			"value": "diff_removed",
+			"alpha": 0.8,
 			"hostsText": {
 				"fg": "base_fg",
 				"over": "editor.background",
@@ -5092,29 +5090,20 @@
 		},
 		"chat.inputWorkingBorderColor1": {
 			"value": "chrome_accent",
-			"alpha": 0.4
-		},
-		"chat.inputWorkingBorderColor2": {
-			"value": "chrome_accent",
-			"alpha": 0.6
-		},
-		"chat.inputWorkingBorderColor3": {
-			"value": "chrome_accent",
-			"alpha": 0.8
+			"check": {
+				"vs": ["chat.requestBackground"],
+				"floor": "nont"
+			}
 		},
 		"chat.linesAddedForeground": {
 			"value": "git_added",
-			"check": {
-				"vs": ["editor.background"],
-				"floor": "nont"
-			}
+			"alpha": 0.85,
+			"standalone": true
 		},
 		"chat.linesRemovedForeground": {
 			"value": "git_deleted",
-			"check": {
-				"vs": ["editor.background"],
-				"floor": "nont"
-			}
+			"alpha": 0.85,
+			"standalone": true
 		},
 		"chat.mcpCompatibilityWarningForeground": {
 			"value": "warning_fg",
@@ -5138,16 +5127,53 @@
 				"floor": "nont"
 			}
 		},
-		"chat.requestBubbleBackground": {
-			"value": "hover",
-			"standalone": true
-		},
-		"chat.requestBubbleHoverBackground": {
-			"value": "active",
-			"standalone": true
-		},
+		"chat.requestBubbleBackground": [
+			{
+				"value": "hover",
+				"alpha": 0.5,
+				"polarity": "dark",
+				"hostsText": {
+					"fg": "base_fg",
+					"over": "chat.requestBackground",
+					"floor": 4.5
+				}
+			},
+			{
+				"value": "bg",
+				"alpha": 0.7,
+				"polarity": "light",
+				"hostsText": {
+					"fg": "base_fg",
+					"over": "chat.requestBackground",
+					"floor": 4.5
+				}
+			}
+		],
+		"chat.requestBubbleHoverBackground": [
+			{
+				"value": "active",
+				"alpha": 0.35,
+				"polarity": "dark",
+				"hostsText": {
+					"fg": "base_fg",
+					"over": "chat.requestBackground",
+					"floor": 4.5
+				}
+			},
+			{
+				"value": "bg",
+				"alpha": 0.9,
+				"polarity": "light",
+				"hostsText": {
+					"fg": "base_fg",
+					"over": "chat.requestBackground",
+					"floor": 4.5
+				}
+			}
+		],
 		"chat.requestCodeBorder": {
 			"value": "inactive_fg",
+			"alpha": 0.5,
 			"check": {
 				"vs": ["chat.requestBackground"],
 				"floor": "nont"
@@ -5193,15 +5219,13 @@
 		},
 		"chat.voiceGlowBaseColor": {
 			"value": "info_fg",
-			"alpha": 0.3
+			"alpha": 0.3,
+			"standalone": true
 		},
 		"chat.voiceListeningGlow": {
 			"value": "info_fg",
-			"alpha": 0.5
-		},
-		"chat.voiceSpeakingGlow": {
-			"value": "git_added",
-			"alpha": 0.5
+			"alpha": 0.5,
+			"standalone": true
 		},
 		"chat.workingProgressInsidersIconForeground": {
 			"value": "info_fg",
@@ -5227,16 +5251,6 @@
 		"editor.lineHighlightBorder": {
 			"value": "line",
 			"alpha": 0,
-			"standalone": true
-		},
-		"editorIndentGuide.background": {
-			"value": "guide_fg",
-			"alpha": 0.8,
-			"standalone": true
-		},
-		"editorIndentGuide.activeBackground": {
-			"value": "punct",
-			"alpha": 0.8,
 			"standalone": true
 		},
 		"editorCommentsWidget.rangeBackground": {
@@ -5268,13 +5282,6 @@
 			"check": {
 				"vs": ["editor.background"],
 				"floor": "nont"
-			}
-		},
-		"editorCommentsWidget.commentDraftForeground": {
-			"value": "inactive_fg",
-			"check": {
-				"vs": ["editor.background"],
-				"floor": "quiet"
 			}
 		},
 		"markdownAlert.note.foreground": {
@@ -5328,13 +5335,16 @@
 			"value": "git_renamed"
 		},
 		"scmGraph.historyItemRefColor": {
-			"value": "fn"
+			"value": "type",
+			"standalone": true
 		},
 		"scmGraph.historyItemRemoteRefColor": {
-			"value": "type_fg"
+			"value": "type",
+			"standalone": true
 		},
 		"scmGraph.historyItemBaseRefColor": {
-			"value": "inactive_fg"
+			"value": "type",
+			"standalone": true
 		},
 		"scmGraph.historyItemHoverAdditionsForeground": {
 			"value": "git_added",
@@ -5360,8 +5370,8 @@
 			"floor": "text"
 		},
 		"scmGraph.historyItemHoverLabelForeground": {
-			"fg": "menu_fg",
-			"bg": "scmGraph.historyItemHoverDefaultLabelBackground",
+			"fg": "bg",
+			"bg": "scmGraph.historyItemRefColor",
 			"floor": "text"
 		},
 		"terminalCommandDecoration.defaultBackground": {

@@ -57,6 +57,47 @@ export function loadNullDefaultAllowlist(): Set<string> {
 	);
 }
 
+/**
+ * Ids VS Code actually registers (registerColor in src/vs plus colours
+ * contributed by bundled extensions). Declaring anything else makes the editor
+ * log "Property ... is not allowed".
+ */
+export function loadAllowedKeys(): Set<string> {
+	return new Set(
+		readFileSync(path.join(SCHEMA_DIR, "allowed-keys.txt"), "utf8")
+			.split("\n")
+			.map((s) => s.trim())
+			.filter(Boolean),
+	);
+}
+
+/**
+ * Registered ids carrying a deprecation message. Themed anyway, they log
+ * "This color is no longer used"; each has a live replacement.
+ */
+export function loadDeprecatedKeys(): Set<string> {
+	return new Set(
+		readFileSync(path.join(SCHEMA_DIR, "deprecated-keys.txt"), "utf8")
+			.split("\n")
+			.map((s) => s.trim())
+			.filter(Boolean),
+	);
+}
+
+/**
+ * Ids whose registration sets needsTransparency: the schema requires a value
+ * with an alpha channel that is not fully opaque, else the editor logs
+ * "This color must be transparent or it will obscure content".
+ */
+export function loadTransparentKeys(): Set<string> {
+	return new Set(
+		readFileSync(path.join(SCHEMA_DIR, "transparent-keys.txt"), "utf8")
+			.split("\n")
+			.map((s) => s.trim())
+			.filter(Boolean),
+	);
+}
+
 export function unassignedKeys(manifest: { keys: Record<string, unknown> }): string[] {
 	const declared = new Set(Object.keys(manifest.keys).filter((k) => !k.startsWith("_")));
 	return loadUpstreamKeys().filter((k) => !declared.has(k));

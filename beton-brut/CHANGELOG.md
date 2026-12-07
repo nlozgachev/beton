@@ -3,7 +3,7 @@
 ## 1.1.1
 
 Twelve border keys are left to VS Code, settling which unassigned keys the theme
-takes. Key coverage goes from 939 to 927.
+takes. Key coverage goes from 939 to 917.
 
 The theme signals state with colour changes — background bands, tints, washes —
 and not with HC-style rules. 1.1.0 also themed the border keys that were still on
@@ -32,6 +32,82 @@ rule is not the signal this design wants.
   allowlist of deliberate signals (resize handles, focus rings, snippet tabstops,
   the debug toolbar edge), so the border policy holds without anyone remembering
   it.
+
+### Fixed
+
+- Git Graph ref pills are legible again. The pill background
+  (`scmGraph.historyItemRefColor`) is a _badge_ colour — VS Code paints the ref
+  label on top of it — but 1.1.0 pointed it at the function accent, a foreground
+  tone, and put the muted chrome text on top: 1.46:1 in Pine, 2.03:1 in
+  Gardenia. The pills now follow the theme's existing badge convention
+  (`activityBarBadge`: the strong type tone with the surface colour as text),
+  which lands between 6.8:1 and 16:1 in every theme. The companion text key,
+  `scmGraph.historyItemHoverLabelForeground`, now declares the pill background
+  as its surface, so the pair is gated instead of assumed.
+
+### Fixed
+
+- The theme no longer triggers VS Code's colour-key warnings. The editor validates
+  every key in a theme against its own registration and logs two classes of
+  warning; both were present:
+  - **"Property … is not allowed"** — three ids did not exist:
+    `editorOverviewRuler.findMatchHighlightForeground`,
+    `editorCommentsWidget.commentDraftForeground`, and
+    `terminalSymbolIcon.symbolTextForeground`. The last two were guessed from a
+    sibling's name; only `editorOverviewRuler.findMatchForeground` and
+    `terminalSymbolIcon.symbolText` are registered.
+  - **"This color is no longer used"** — six deprecated ids were themed:
+    `editorActiveLineNumber.foreground` (now `editorLineNumber.activeForeground`),
+    `editorIndentGuide.background` and `editorIndentGuide.activeBackground` (now
+    the `…1` rungs), `chat.inputWorkingBorderColor2` and
+    `chat.inputWorkingBorderColor3` (now `chat.inputWorkingBorderColor1`), and
+    `chat.voiceSpeakingGlow` (now `chat.voiceListeningGlow`). The replacements
+    were already themed, so nothing loses colour.
+- Both classes are now machine-checked. `schema/allowed-keys.txt` and
+  `schema/deprecated-keys.txt` are extracted from the VS Code 1.149 sources —
+  every `registerColor` id plus the colours contributed by bundled extensions.
+  Two tests fail if the manifest declares an unregistered or deprecated id, so a
+  key can no longer be invented by suffix or by analogy.
+
+### Fixed
+
+- Three more warnings are resolved: VS Code requires an alpha channel on 55 colour
+  ids (those drawn over code or over another surface) and logs _"This color must
+  be transparent or it will obscure content"_ for an opaque value.
+  - Opaque overlays added in 1.1.0 are now translucent with a declared text host:
+    `terminal.dropBackground`, `terminal.findMatchBackground`,
+    `terminal.findMatchHighlightBackground`, `editor.rangeHighlightBackground`,
+    `editor.wordHighlightStrongBackground`, `editor.wordHighlightTextBackground`,
+    `editor.symbolHighlightBackground`, `editor.foldBackground`,
+    `inlineEdit.*Background`, `chat.findMatch*Background`,
+    `chat.requestBubble*Background`, `commandCenter.debuggingBackground`, and the
+    `editorOverviewRuler` highlight markers.
+  - Seven ids that had been opaque since 1.0.0 are fixed the same way:
+    `editor.inactiveSelectionBackground`, `editor.selectionHighlightBackground`,
+    `editor.wordHighlightBackground`, `editor.hoverHighlightBackground`,
+    `editor.findRangeHighlightBackground`, `editor.findMatchHighlightForeground`,
+    and `editorOverviewRuler.findMatchForeground`. These were live warnings on the
+    first release, not new ones.
+  - Chat request bubbles needed a polarity rule: a darker veil over a light chat
+    field consumes the contrast body text needs, so on light themes the bubble is
+    a _lighter_ surface than the field (5.1:1 text) while dark themes keep the
+    subtle darker card (7.0:1).
+- `schema/transparent-keys.txt` carries the extracted list, and a test fails if any
+  emitted value on those ids lacks an alpha channel.
+
+### Fixed
+
+- `quickInput.list.focusBackground` is no longer emitted. VS Code deprecated it in
+  favour of `quickInputList.focusBackground`, which the manifest already declares
+  and gates for band distinctness — so the old id was a redundant duplicate that
+  only produced a _"Please use quickInputList.focusBackground instead"_ warning.
+  This one had been in the manifest since 1.0.0.
+- The deprecated-key registry was incomplete, which is why the gate added in the
+  previous entry did not catch it. The extraction tested for the word "deprecated"
+  inside the fifth `registerColor` argument, but VS Code words that message
+  several ways — `.deprecated`, `deprecation`, `deprecated<Name>`,
+  `<Name>Deprecated`. It now keys on the presence of the argument itself. The
+  registry holds 11 ids instead of 10, and every one is machine-rejected.
 
 ## 1.1.0
 
